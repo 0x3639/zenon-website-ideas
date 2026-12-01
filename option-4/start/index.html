@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Get Started — Syrius &amp; Refundable Plasma | Zenon</title>
+  <meta name="description" content="Download Syrius, fuse refundable Plasma once, and experience feeless transactions on Zenon." />
+  <!-- Open Graph / Social Card -->
+  <link rel="canonical" href="https://0x3639.com/zenon-website-ideas/option-4/start/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zenon Website Concepts" />
+  <meta property="og:title" content="Get Started — Syrius &amp; Refundable Plasma | Zenon" />
+  <meta property="og:description" content="Download Syrius, fuse refundable Plasma once, and experience feeless transactions on Zenon." />
+  <meta property="og:url" content="https://0x3639.com/zenon-website-ideas/option-4/start/" />
+  <meta property="og:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Get Started — Syrius &amp; Refundable Plasma | Zenon" />
+  <meta name="twitter:description" content="Download Syrius, fuse refundable Plasma once, and experience feeless transactions on Zenon." />
+  <meta name="twitter:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="stylesheet" href="../site.css" />
+  <style>
+    .page-head {
+      padding: clamp(56px, 9vh, 96px) 0 clamp(36px, 6vh, 56px);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .showcase-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Stylized Syrius Wallet Preview */
+    .wallet-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .wallet-window {
+      border-radius: 14px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      padding: 20px;
+    }
+
+    .win-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+    }
+
+    .win-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .win-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      display: block;
+    }
+
+    .win-bal {
+      padding: 22px 0 18px;
+    }
+
+    .win-bal-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    .win-bal-num {
+      margin-top: 6px;
+      font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .win-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .win-pill {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .win-pill span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+    }
+
+    .win-pill strong {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--znn-ink);
+    }
+
+    /* Interactive Refundable Plasma Playground */
+    .plasma-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .plasma-slider-wrap {
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qsr-readout {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--qsr-ink);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 18px 0 14px;
+      accent-color: #00d557;
+      cursor: pointer;
+    }
+
+    .plasma-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .p-res span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    .p-res strong {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      color: var(--fg-primary);
+    }
+
+    .steps-row {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .step-item {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-default);
+    }
+
+    .step-item h3 {
+      margin: 10px 0 8px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--fg-secondary);
+    }
+
+    @media (max-width: 780px) {
+      .steps-row { grid-template-columns: 1fr; }
+    }
+
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../" class="brand" aria-label="Zenon Home">
+        <svg viewBox="0 0 48 77" fill="none" aria-hidden="true">
+          <path d="M47.9838 0H0V9.4339H30.8722L0 28.627V39.2971V77H8.3697V52.8623L39.4685 77H48V29.9282H15.7518L47.9838 9.3038V0ZM39.4685 39.2971L39.4847 64.4595L8.3697 39.3296V39.2971H39.4685Z" fill="#00D557"/>
+        </svg>
+        <span>Zenon</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../bitcoin/">Bitcoin</a>
+        <a href="../architecture/">How It Works</a>
+        <a href="./" aria-current="page">Start</a>
+        <a href="../ecosystem/">Ecosystem</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a href="./" class="nav-cta">Get Syrius</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Open navigation">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <a href="../">Home</a>
+      <a href="../bitcoin/">Bitcoin</a>
+      <a href="../architecture/">How It Works</a>
+      <a href="./" aria-current="page">Start</a>
+      <a href="../ecosystem/">Ecosystem</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="ambient-hero page-head">
+      <div class="dot-backdrop" aria-hidden="true"></div>
+      <div class="wrap" style="position:relative; z-index:2; max-width:800px;">
+        <p class="kicker">Get Started</p>
+        <h1 class="display-lg" style="margin-top:14px;">Your keys. Zero gas.</h1>
+        <p class="lead" style="margin-top:16px;">
+          Syrius is Zenon's open-source, non-custodial wallet. Send feelessly, fuse refundable Plasma, or delegate to independent Pillars in minutes.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding: 12px 0 clamp(56px, 8vh, 88px);">
+      <div class="wrap showcase-grid">
+        <!-- Syrius Visual Card -->
+        <div class="surface-panel wallet-card">
+          <div>
+            <span class="status-tag status-live">Open-Source · macOS · Windows · Linux</span>
+            <h2 class="display-md" style="margin-top:14px;">Syrius Desktop</h2>
+            <p style="margin:10px 0 0; color:var(--fg-secondary); font-size:15.5px; line-height:1.55;">
+              Verify releases directly from GitHub with SHA-256 checksums, or connect your own local node.
+            </p>
+          </div>
+
+          <div class="wallet-window" aria-label="Illustrative Syrius wallet preview">
+            <div class="win-top">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>SYRIUS · SAMPLE PREVIEW</span>
+            </div>
+            <div class="win-bal">
+              <span class="win-bal-label">Network Fee on Every Send</span>
+              <div class="win-bal-num">$0.00</div>
+            </div>
+            <div class="win-metrics">
+              <div class="win-pill">
+                <span>Plasma Mode</span>
+                <strong>Instant · Refundable</strong>
+              </div>
+              <div class="win-pill">
+                <span>Custody</span>
+                <strong>100% Self-Held</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a href="https://github.com/zenon-network/syrius/releases" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+              Download on GitHub ↗
+            </a>
+            <a href="https://github.com/zenon-network/syrius" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
+              Inspect Source ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Refundable Plasma Demo -->
+        <div class="surface-panel plasma-card">
+          <div>
+            <span class="status-tag status-next">Interactive · Refundable Bandwidth</span>
+            <h2 class="display-md" style="margin-top:14px;">Feel how Plasma works.</h2>
+            <p style="margin:10px 0 0; color:var(--fg-secondary); font-size:15.5px; line-height:1.55;">
+              Slide to fuse QSR into Plasma. You unlock instant feeless sends—and keep 100% of your QSR when you un-fuse.
+            </p>
+          </div>
+
+          <div class="plasma-slider-wrap">
+            <div class="slider-head">
+              <label for="qsr-range" class="stat-label" style="font-size:11px;">Fused QSR (100% Refundable)</label>
+              <span id="qsr-out" class="qsr-readout">20 QSR</span>
+            </div>
+
+            <input id="qsr-range" type="range" min="10" max="200" step="10" value="20" />
+
+            <div class="plasma-results">
+              <div class="p-res">
+                <span>Plasma Power</span>
+                <strong id="plasma-out">42,000</strong>
+              </div>
+              <div class="p-res">
+                <span>Gas Burned Forever</span>
+                <strong style="color:var(--znn-ink);">$0.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <p style="margin:0; font-size:13.5px; color:var(--fg-muted); line-height:1.5;">
+            No QSR yet? Light PoW fallback lets brand-new wallets send their very first transactions free too.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band section-subtle">
+      <div class="wrap">
+        <p class="kicker">Three Minutes to Feeless</p>
+        <div class="steps-row">
+          <div class="step-item">
+            <span class="kicker">01</span>
+            <h3>Verify &amp; Install</h3>
+            <p>Download Syrius from the official GitHub releases and check the published SHA-256 hash.</p>
+          </div>
+          <div class="step-item">
+            <span class="kicker">02</span>
+            <h3>Fuse Once</h3>
+            <p>Lock a little QSR for instant Plasma—or rely on built-in lightweight PoW for occasional sends.</p>
+          </div>
+          <div class="step-item">
+            <span class="kicker">03</span>
+            <h3>Move Freely</h3>
+            <p>Send tokens, delegate ZNN to independent Pillars, or swap BTC peer-to-peer on Ferry.</p>
+          </div>
+        </div>
+
+        <div class="pager">
+          <a href="../bitcoin/" class="btn-secondary btn-sm">← Bitcoin &amp; Vision</a>
+          <a href="../ecosystem/" class="btn-primary btn-sm">Next: Builders &amp; Community →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-note">Zenon Network · Fair launch. Zero VC. Zero analytics.</p>
+      <div class="footer-links">
+        <a href="https://github.com/zenon-network" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://discord.com/invite/zenonnetwork" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a href="https://x.com/Zenon_Network" target="_blank" rel="noopener noreferrer">X ↗</a>
+        <a href="https://docs.zenon.network" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initOption4Page } from '../site.js';
+    initOption4Page('../../');
+
+    const slider = document.getElementById('qsr-range');
+    const qsrOut = document.getElementById('qsr-out');
+    const plasmaOut = document.getElementById('plasma-out');
+
+    function updatePlasma() {
+      const qsr = Number(slider.value);
+      qsrOut.textContent = `${qsr} QSR`;
+      plasmaOut.textContent = (qsr * 2100).toLocaleString('en-US');
+    }
+    slider.addEventListener('input', updatePlasma);
+    updatePlasma();
+  </script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Builders &amp; Community — Zenon</title>
+  <meta name="description" content="Fair launch, zero VC, and community-run tools powering the Network of Momentum." />
+  <!-- Open Graph / Social Card -->
+  <link rel="canonical" href="https://0x3639.com/zenon-website-ideas/option-4/ecosystem/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zenon Website Concepts" />
+  <meta property="og:title" content="Builders &amp; Community — Zenon" />
+  <meta property="og:description" content="Fair launch, zero VC, and community-run tools powering the Network of Momentum." />
+  <meta property="og:url" content="https://0x3639.com/zenon-website-ideas/option-4/ecosystem/" />
+  <meta property="og:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Builders &amp; Community — Zenon" />
+  <meta name="twitter:description" content="Fair launch, zero VC, and community-run tools powering the Network of Momentum." />
+  <meta name="twitter:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="stylesheet" href="../site.css" />
+  <style>
+    .page-head {
+      padding: clamp(56px, 9vh, 96px) 0 clamp(36px, 6vh, 56px);
+    }
+
+    .ethos-bar {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-default);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 720px;
+    }
+
+    .ethos-bar span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--fg-muted);
+    }
+
+    .ethos-bar strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 580px) {
+      .ethos-bar { grid-template-columns: 1fr; }
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .spot-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .spot-card:hover {
+      border-color: var(--znn-ink);
+      transform: translateY(-2px);
+    }
+
+    .spot-card h2 {
+      margin: 14px 0 8px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .spot-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.56;
+      color: var(--fg-secondary);
+    }
+
+    .spot-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--znn-ink);
+    }
+
+    @media (max-width: 760px) {
+      .spotlight-grid { grid-template-columns: 1fr; }
+    }
+
+    .builder-banner {
+      padding: clamp(28px, 4.5vw, 44px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../" class="brand" aria-label="Zenon Home">
+        <svg viewBox="0 0 48 77" fill="none" aria-hidden="true">
+          <path d="M47.9838 0H0V9.4339H30.8722L0 28.627V39.2971V77H8.3697V52.8623L39.4685 77H48V29.9282H15.7518L47.9838 9.3038V0ZM39.4685 39.2971L39.4847 64.4595L8.3697 39.3296V39.2971H39.4685Z" fill="#00D557"/>
+        </svg>
+        <span>Zenon</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../bitcoin/">Bitcoin</a>
+        <a href="../architecture/">How It Works</a>
+        <a href="../start/">Start</a>
+        <a href="./" aria-current="page">Ecosystem</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a href="../start/" class="nav-cta">Get Syrius</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Open navigation">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <a href="../">Home</a>
+      <a href="../bitcoin/">Bitcoin</a>
+      <a href="../architecture/">How It Works</a>
+      <a href="../start/">Start</a>
+      <a href="./" aria-current="page">Ecosystem</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="ambient-hero page-head">
+      <div class="dot-backdrop" aria-hidden="true"></div>
+      <div class="wrap" style="position:relative; z-index:2; max-width:820px;">
+        <p class="kicker">Builders &amp; Community</p>
+        <h1 class="display-lg" style="margin-top:14px;">Built in the open. Owned by nobody.</h1>
+        <p class="lead" style="margin-top:16px;">
+          Zenon launched without venture funding or corporate insiders—sustained by independent Pillar operators, wallet craftspeople, and open-source builders.
+        </p>
+
+        <div class="ethos-bar">
+          <div>
+            <span>Launch Model</span>
+            <strong>100% Fair Launch</strong>
+          </div>
+          <div>
+            <span>Governance</span>
+            <strong>On-Chain Pillars</strong>
+          </div>
+          <div>
+            <span>Live Frontier</span>
+            <strong data-frontier-height>Mainnet Live</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <div class="wrap">
+        <div class="spotlight-grid">
+          <a href="https://github.com/zenon-network/syrius" target="_blank" rel="noopener noreferrer" class="surface-panel spot-card">
+            <div>
+              <span class="status-tag status-live">Wallet · Open Source</span>
+              <h2>Syrius</h2>
+              <p>Non-custodial desktop wallet for feeless sends, refundable Plasma, staking, and Pillar delegation.</p>
+            </div>
+            <span class="spot-link">github.com/zenon-network/syrius ↗</span>
+          </a>
+
+          <a href="https://zenonhub.io" target="_blank" rel="noopener noreferrer" class="surface-panel spot-card">
+            <div>
+              <span class="status-tag status-live">Explorer · Community</span>
+              <h2>ZenonHub</h2>
+              <p>Live explorer for Momentums, Pillars, Accelerator-Z proposals, and public RPC access.</p>
+            </div>
+            <span class="spot-link">zenonhub.io ↗</span>
+          </a>
+
+          <a href="https://github.com/zenon-network/go-zenon" target="_blank" rel="noopener noreferrer" class="surface-panel spot-card">
+            <div>
+              <span class="status-tag status-live">Core Node · Go</span>
+              <h2>go-zenon</h2>
+              <p>The reference full node powering independent Pillars and Sentinels across the Network of Momentum.</p>
+            </div>
+            <span class="spot-link">github.com/zenon-network/go-zenon ↗</span>
+          </a>
+
+          <a href="https://forum.zenon.org" target="_blank" rel="noopener noreferrer" class="surface-panel spot-card">
+            <div>
+              <span class="status-tag status-btc">Community · Proposals</span>
+              <h2>Accelerator-Z &amp; Forum</h2>
+              <p>On-chain builder funding voted directly by Pillars—pitch ideas, review RFCs, and ship together.</p>
+            </div>
+            <span class="spot-link">forum.zenon.org ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band section-subtle">
+      <div class="wrap">
+        <div class="surface-panel builder-banner">
+          <div style="max-width:560px;">
+            <p class="kicker">Ready to Build?</p>
+            <h2 class="display-md" style="margin-top:10px;">SDKs, RPCs, and specs live in the docs.</h2>
+            <p style="margin:10px 0 0; color:var(--fg-secondary); font-size:15.5px; line-height:1.55;">
+              We keep the website human and send engineers straight to clean, maintained documentation and open repositories.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a href="https://docs.zenon.network" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">Open Developer Docs ↗</a>
+            <a href="https://github.com/zenon-network" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">GitHub Org ↗</a>
+          </div>
+        </div>
+
+        <div class="pager">
+          <a href="../start/" class="btn-secondary btn-sm">← Get Started</a>
+          <a href="../" class="btn-secondary btn-sm">Back to Home ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-note">Zenon Network · Fair launch. Zero VC. Zero analytics.</p>
+      <div class="footer-links">
+        <a href="https://github.com/zenon-network" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://discord.com/invite/zenonnetwork" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a href="https://x.com/Zenon_Network" target="_blank" rel="noopener noreferrer">X ↗</a>
+        <a href="https://docs.zenon.network" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initOption4Page } from '../site.js';
+    initOption4Page('../../');
+  </script>
+</body>
+</html>

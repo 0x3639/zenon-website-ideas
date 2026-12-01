@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zenon — What If Bitcoin Worked Like Cash?</title>
+  <meta name="description" content="Bitcoin is the vault. Zenon is the feeless settlement rail built for everyday peer-to-peer cash." />
+  <!-- Open Graph / Social Card -->
+  <link rel="canonical" href="https://0x3639.com/zenon-website-ideas/option-2/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zenon Website Concepts" />
+  <meta property="og:title" content="Zenon — What If Bitcoin Worked Like Cash?" />
+  <meta property="og:description" content="Bitcoin is the vault. Zenon is the feeless settlement rail built for everyday peer-to-peer cash." />
+  <meta property="og:url" content="https://0x3639.com/zenon-website-ideas/option-2/" />
+  <meta property="og:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zenon — What If Bitcoin Worked Like Cash?" />
+  <meta name="twitter:description" content="Bitcoin is the vault. Zenon is the feeless settlement rail built for everyday peer-to-peer cash." />
+  <meta name="twitter:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" />
+  <style>
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('../assets/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('../assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root, [data-theme="light"] {
+      --bg: #f5f3ee;
+      --paper: #fbfaf7;
+      --ink: #111412;
+      --muted: #4b524d;
+      --dim: #737b75;
+      --rule: rgba(17, 20, 18, 0.14);
+      --rule-strong: rgba(17, 20, 18, 0.82);
+      --znn: #0a7a36;
+      --znn-bright: #00c44e;
+      --btc: #b85d00;
+      --btc-bright: #f7931a;
+      --qsr: #004bb5;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --sans: 'Space Grotesk', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e100f;
+      --paper: #151816;
+      --ink: #f1efe9;
+      --muted: #a6aba7;
+      --dim: #767d78;
+      --rule: rgba(241, 239, 233, 0.13);
+      --rule-strong: rgba(241, 239, 233, 0.72);
+      --znn: #2ee672;
+      --znn-bright: #00d557;
+      --btc: #ffab40;
+      --btc-bright: #f7931a;
+      --qsr: #64a8ff;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      transition: background 220ms ease, color 220ms ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+
+    /* Broadsheet Masthead */
+    header {
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand svg { width: 16px; height: 25px; }
+    .edition {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .mast-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+    }
+    .mast-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+    }
+    .mast-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+    .theme-btn:hover { border-color: var(--rule-strong); color: var(--ink); }
+    @media (max-width: 780px) {
+      .edition, .mast-links { display: none; }
+    }
+
+    /* Editorial Hero */
+    .hero {
+      padding: clamp(44px, 7vh, 88px) 0 clamp(40px, 6vh, 64px);
+    }
+    .kicker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .kicker-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--znn);
+    }
+    .kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--znn-bright);
+    }
+
+    .hero-grid {
+      margin-top: clamp(28px, 5vh, 52px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+      gap: 32px 56px;
+      align-items: end;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.85rem, 6.4vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--znn);
+    }
+
+    .hero-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-bottom: 6px;
+    }
+    .hero-deck p {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .cta-ink {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+    .cta-ink:hover { transform: translateY(-1px); opacity: 0.9; }
+    .cta-rule {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 180ms ease;
+    }
+    .cta-rule:hover { background: var(--paper); }
+
+    /* Kinetic Satoshi-Flow Architectural Plate */
+    .plate {
+      margin-top: clamp(36px, 5vh, 56px);
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .plate-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+    .plate-stats strong { color: var(--ink); font-weight: 600; }
+    .plate-stats .fee-ok { color: var(--znn); }
+    .plate-stage {
+      position: relative;
+      height: clamp(220px, 32vh, 300px);
+      cursor: crosshair;
+    }
+    #flow-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .plate-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .send-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--znn);
+      color: var(--znn);
+      transition: background 160ms ease, color 160ms ease;
+    }
+    .send-chip:hover { background: var(--znn); color: var(--bg); }
+
+    /* HOW — 3-Column Swiss Editorial Grid */
+    .manifesto {
+      margin-top: clamp(56px, 8vh, 96px);
+      border-top: 2px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (max-width: 820px) {
+      .manifesto { grid-template-columns: 1fr; }
+    }
+    .m-col {
+      padding: clamp(28px, 4vw, 44px) clamp(20px, 3vw, 32px);
+      border-right: 1px solid var(--rule);
+    }
+    .m-col:last-child { border-right: 0; }
+    @media (max-width: 820px) {
+      .m-col { border-right: 0; border-bottom: 1px solid var(--rule); padding: 28px 0; }
+      .m-col:last-child { border-bottom: 0; }
+    }
+    .m-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .m-figure {
+      margin: 18px 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .m-figure.is-znn { color: var(--znn); }
+    .m-figure.is-btc { color: var(--btc); }
+    .m-col h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .m-col p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* WHAT — Compact Honest Status Ledger */
+    .status-band {
+      padding: clamp(48px, 7vh, 76px) 0;
+    }
+    .status-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin: 0 0 20px;
+    }
+    .ledger-rows {
+      border-top: 1px solid var(--rule);
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 140px minmax(180px, 240px) 1fr auto;
+      gap: 12px 24px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14.5px;
+    }
+    @media (max-width: 820px) {
+      .ledger-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .badge.live { color: var(--znn); }
+    .badge.devnet { color: var(--qsr); }
+    .badge.rfc { color: var(--btc); }
+    .ledger-title { font-weight: 600; color: var(--ink); }
+    .ledger-desc { color: var(--muted); }
+    .ledger-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .ledger-link:hover { color: var(--znn); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Minimal Broadsheet Footer */
+    footer {
+      border-top: 2px solid var(--rule-strong);
+      padding: 36px 0 88px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 28px;
+      font-size: 13.5px;
+    }
+    @media (max-width: 760px) {
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .foot-h {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin: 0 0 12px;
+    }
+    .foot-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--muted);
+    }
+    .foot-col a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .foot-note {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 30ch;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap masthead">
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 48 77" fill="none" aria-hidden="true">
+          <path d="M47.9838 0H0V9.4339H30.8722L0 28.627V39.2971V77H8.3697V52.8623L39.4685 77H48V29.9282H15.7518L47.9838 9.3038V0ZM39.4685 39.2971L39.4847 64.4595L8.3697 39.3296V39.2971H39.4685Z" fill="currentColor"/>
+        </svg>
+        <span>ZENON</span>
+      </a>
+      <span class="edition">Network of Momentum · Bitcoin as Cash</span>
+      <div class="mast-right">
+        <nav class="mast-links" aria-label="Primary">
+          <a href="https://0x3639.com/zenon.network/syrius/" target="_blank" rel="noopener noreferrer">Syrius</a>
+          <a href="https://btc-moonshot.github.io/bigidea/" target="_blank" rel="noopener noreferrer">Vision</a>
+          <a href="https://0x3639.com/zenon.network/build/" target="_blank" rel="noopener noreferrer">Build</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch paper or ink theme">Ink</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- HERO: WHY -->
+    <section class="hero">
+      <div class="kicker-bar">
+        <span>Fair Launch · Genesis BTC #710,968 · Zero VC</span>
+        <span class="kicker-live">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>Momentum <span data-frontier-height>Live</span></span>
+        </span>
+      </div>
+
+      <div class="hero-grid">
+        <h1>
+          What if Bitcoin worked like <em>cash—for real?</em>
+        </h1>
+
+        <div class="hero-deck">
+          <p>
+            Bitcoin is the world’s hardest vault. Zenon is the feeless settlement rail built so anyone can spend, receive offline, and verify without gas fees or gatekeepers.
+          </p>
+          <div class="hero-ctas">
+            <a href="https://0x3639.com/zenon.network/syrius/" target="_blank" rel="noopener noreferrer" class="cta-ink">
+              <span>Download Syrius</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://btc-moonshot.github.io/bigidea/" target="_blank" rel="noopener noreferrer" class="cta-rule">
+              <span>Read the Vision</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- KINETIC ARCHITECTURAL PLATE -->
+      <figure class="plate" aria-label="Interactive Satoshi flow diagram from Bitcoin settlement to feeless Zenon account chains">
+        <div class="plate-head">
+          <span>Fig. 01 — Bitcoin Vault → Feeless Account Lattice</span>
+          <div class="plate-stats">
+            <span>Fee: <strong class="fee-ok">$0.00</strong></span>
+            <span>Pulses: <strong id="pulse-count">0</strong></span>
+          </div>
+        </div>
+        <div class="plate-stage" id="plate-stage" title="Click anywhere on the diagram to send a feeless satoshi pulse">
+          <canvas id="flow-canvas"></canvas>
+        </div>
+        <figcaption class="plate-foot">
+          <span>Click anywhere on the plate to fire a feeless transfer across an asynchronous account chain.</span>
+          <button type="button" id="fire-btn" class="send-chip">+ Fire 1 Sat ($0.00)</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- HOW: 3-COLUMN SWISS MANIFESTO -->
+    <section class="manifesto" aria-label="How Zenon works">
+      <article class="m-col">
+        <span class="m-idx">01 · Economics</span>
+        <div class="m-figure is-znn">$0.00</div>
+        <h2>Feeless by design</h2>
+        <p>Refundable Plasma replaces transaction gas—never burn sound money just to move it.</p>
+      </article>
+      <article class="m-col">
+        <span class="m-idx">02 · Sovereignty</span>
+        <div class="m-figure">1 : 1</div>
+        <h2>Your own account chain</h2>
+        <p>Send anytime and receive while offline—no channels, no liquidity lockups, no middlemen.</p>
+      </article>
+      <article class="m-col">
+        <span class="m-idx">03 · Lineage</span>
+        <div class="m-figure is-btc">#710,968</div>
+        <h2>Anchored in Bitcoin</h2>
+        <p>Timestamped in Bitcoin’s genesis lineage and evolving toward phone-verified state proofs.</p>
+      </article>
+    </section>
+
+    <!-- WHAT: HONEST 3-LINE STATUS LEDGER -->
+    <section class="status-band" aria-labelledby="status-h">
+      <p id="status-h" class="status-label">What Runs Today vs. What’s In The Open</p>
+      <div class="ledger-rows">
+        <div class="ledger-row">
+          <span class="badge live">● Live Mainnet</span>
+          <span class="ledger-title">Zenon L1 &amp; Syrius</span>
+          <span class="ledger-desc">Feeless dual-ledger, refundable Plasma, Pillars, and Ferry BTC↔ZNN atomic swaps.</span>
+          <a href="https://0x3639.com/zenon.network/economy/" target="_blank" rel="noopener noreferrer" class="ledger-link">Economy ↗</a>
+        </div>
+        <div class="ledger-row">
+          <span class="badge devnet">● Devnet Live</span>
+          <span class="ledger-title">Zeno L2 Contracts</span>
+          <span class="ledger-desc">Off-chain deterministic WASM execution targeting direct-to-ZK validity proofs.</span>
+          <a href="https://github.com/Zeno-L2" target="_blank" rel="noopener noreferrer" class="ledger-link">Zeno-L2 ↗</a>
+        </div>
+        <div class="ledger-row">
+          <span class="badge rfc">● Open RFC</span>
+          <span class="ledger-title">zBTC Settlement Spec</span>
+          <span class="ledger-desc">Direct-on-L1 Bitcoin SPV verification and transparent custody research.</span>
+          <a href="https://btc-moonshot.github.io/spec/" target="_blank" rel="noopener noreferrer" class="ledger-link">zBTC Spec ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div class="foot-col">
+        <p class="foot-h">Zenon · Network of Momentum</p>
+        <p class="foot-note">Built openly by the community. No VC. No pre-mine. No analytics.</p>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Use</p>
+        <ul>
+          <li><a href="https://0x3639.com/zenon.network/syrius/" target="_blank" rel="noopener noreferrer">Syrius Desktop</a></li>
+          <li><a href="https://0x3639.com/zenon.network/economy/" target="_blank" rel="noopener noreferrer">Plasma &amp; Staking</a></li>
+          <li><a href="https://0x3639.com/zenon.network/ecosystem/" target="_blank" rel="noopener noreferrer">Ecosystem Directory</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Understand</p>
+        <ul>
+          <li><a href="https://0x3639.com/zenon.network/btc-zeno/" target="_blank" rel="noopener noreferrer">BTC &amp; Zeno L2</a></li>
+          <li><a href="https://0x3639.com/zenon.network/architecture/" target="_blank" rel="noopener noreferrer">Proof-First Architecture</a></li>
+          <li><a href="https://0x3639.com/zenon.network/roadmap/" target="_blank" rel="noopener noreferrer">Community Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Verify</p>
+        <ul>
+          <li><a href="https://0x3639.com/zenon.network/build/" target="_blank" rel="noopener noreferrer">SDKs &amp; Public RPC</a></li>
+          <li><a href="https://github.com/zenon-network" target="_blank" rel="noopener noreferrer">GitHub Organization</a></li>
+          <li><a href="https://github.com/zenon-network/go-zenon/security/policy" target="_blank" rel="noopener noreferrer">Security Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { hydrateFrontierElements, initConceptBadge } from '../assets/shared.js';
+
+    hydrateFrontierElements();
+    initConceptBadge(2);
+
+    // Paper / Ink toggle
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      toggleBtn.textContent = next === 'dark' ? 'Paper' : 'Ink';
+    });
+
+    // Architectural Satoshi-Flow Plate Canvas
+    const canvas = document.getElementById('flow-canvas');
+    const stage = document.getElementById('plate-stage');
+    const countEl = document.getElementById('pulse-count');
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let W = 0, H = 0, DPR = 1;
+    const LANES = 5;
+    const pulses = [];
+    let sentCount = 0;
+
+    function spawnPulse(laneIdx = Math.floor(Math.random() * LANES), manual = false) {
+      pulses.push({
+        lane: laneIdx,
+        x: 0.14,
+        speed: manual ? 0.0068 : 0.0032 + Math.random() * 0.0022,
+        manual,
+        tail: manual ? 0.11 : 0.065,
+      });
+      if (manual) {
+        sentCount += 1;
+        countEl.textContent = String(sentCount);
+      }
+    }
+
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width;
+      H = rect.height;
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    // Seed initial gentle pulses
+    for (let i = 0; i < 4; i++) {
+      pulses.push({ lane: i % LANES, x: 0.2 + i * 0.18, speed: 0.0035, manual: false, tail: 0.07 });
+    }
+
+    stage.addEventListener('click', (e) => {
+      const rect = stage.getBoundingClientRect();
+      const relY = (e.clientY - rect.top) / rect.height;
+      const lane = Math.max(0, Math.min(LANES - 1, Math.floor(relY * LANES)));
+      spawnPulse(lane, true);
+    });
+    document.getElementById('fire-btn').addEventListener('click', () => {
+      spawnPulse(Math.floor(Math.random() * LANES), true);
+    });
+
+    let tick = 0;
+    function draw() {
+      tick += 1;
+      const isDark = root.dataset.theme === 'dark';
+      const bg = isDark ? '#151816' : '#fbfaf7';
+      const rule = isDark ? 'rgba(241, 239, 233, 0.11)' : 'rgba(17, 20, 18, 0.12)';
+      const ink = isDark ? '#f1efe9' : '#111412';
+      const dim = isDark ? 'rgba(241, 239, 233, 0.48)' : 'rgba(17, 20, 18, 0.5)';
+      const znn = isDark ? '#2ee672' : '#0a7a36';
+      const btc = isDark ? '#ffab40' : '#c46400';
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const leftX = W * 0.14;
+      const rightX = W * 0.88;
+      const padY = H * 0.18;
+      const stepY = (H - padY * 2) / (LANES - 1);
+
+      // Subtle architectural vertical grid ticks
+      ctx.strokeStyle = rule;
+      ctx.lineWidth = 1;
+      for (let g = 1; g <= 5; g++) {
+        const gx = leftX + ((rightX - leftX) * g) / 6;
+        ctx.beginPath();
+        ctx.moveTo(gx, padY - 14);
+        ctx.lineTo(gx, H - padY + 14);
+        ctx.stroke();
+      }
+
+      // Draw 5 independent Block-Lattice account lanes
+      for (let i = 0; i < LANES; i++) {
+        const y = padY + i * stepY;
+        ctx.strokeStyle = rule;
+        ctx.beginPath();
+        ctx.moveTo(leftX, y);
+        ctx.lineTo(rightX, y);
+        ctx.stroke();
+
+        // Anchor node on right (Momentum settlement spine)
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = znn;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(rightX, y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Left monolithic Bitcoin Vault bar
+      ctx.strokeStyle = btc;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(leftX, padY - 12);
+      ctx.lineTo(leftX, H - padY + 12);
+      ctx.stroke();
+
+      // Right Momentum ordering spine
+      ctx.strokeStyle = znn;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(rightX, padY - 12);
+      ctx.lineTo(rightX, H - padY + 12);
+      ctx.stroke();
+
+      // Labels
+      ctx.font = '600 10.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = btc;
+      ctx.textAlign = 'right';
+      ctx.fillText('BTC VAULT', leftX - 14, H * 0.5 - 4);
+      ctx.fillStyle = dim;
+      ctx.font = '400 10px "JetBrains Mono", monospace';
+      ctx.fillText('STORE', leftX - 14, H * 0.5 + 12);
+
+      ctx.textAlign = 'left';
+      ctx.font = '600 10.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = znn;
+      ctx.fillText('MOMENTUM', rightX + 14, H * 0.5 - 4);
+      ctx.fillStyle = dim;
+      ctx.font = '400 10px "JetBrains Mono", monospace';
+      ctx.fillText('~10S · $0', rightX + 14, H * 0.5 + 12);
+
+      if (!reduced && tick % 72 === 0 && pulses.length < 10) {
+        spawnPulse(Math.floor(Math.random() * LANES), false);
+      }
+
+      // Draw & advance pulses
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        if (!reduced) p.x += p.speed;
+        const y = padY + p.lane * stepY;
+        const px = W * p.x;
+        const tailPx = Math.max(leftX, W * (p.x - p.tail));
+
+        if (px >= rightX) {
+          pulses.splice(i, 1);
+          continue;
+        }
+
+        const grad = ctx.createLinearGradient(tailPx, y, px, y);
+        grad.addColorStop(0, 'rgba(0,0,0,0)');
+        grad.addColorStop(0.35, p.x < 0.34 ? btc : znn);
+        grad.addColorStop(1, p.x < 0.28 ? btc : znn);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = p.manual ? 3 : 2;
+        ctx.beginPath();
+        ctx.moveTo(tailPx, y);
+        ctx.lineTo(px, y);
+        ctx.stroke();
+
+        ctx.fillStyle = p.x < 0.28 ? btc : znn;
+        ctx.beginPath();
+        ctx.arc(px, y, p.manual ? 4.2 : 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.manual) {
+          ctx.fillStyle = ink;
+          ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('$0.00', px, y - 10);
+        }
+      }
+
+      if (!reduced) requestAnimationFrame(draw);
+    }
+
+    draw();
+  </script>
+</body>
+</html>

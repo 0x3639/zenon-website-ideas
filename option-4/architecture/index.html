@@ -1,0 +1,1897 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How It Works — Zenon Dual-Ledger Visualizer</title>
+  <meta name="description" content="Watch Zenon's feeless Dual-Ledger in motion: asynchronous account chains anchored every 10 seconds by Momentum." />
+  <!-- Open Graph / Social Card -->
+  <link rel="canonical" href="https://0x3639.com/zenon-website-ideas/option-4/architecture/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zenon Website Concepts" />
+  <meta property="og:title" content="How It Works — Zenon Dual-Ledger Visualizer" />
+  <meta property="og:description" content="Watch Zenon's feeless Dual-Ledger in motion: asynchronous account chains anchored every 10 seconds by Momentum." />
+  <meta property="og:url" content="https://0x3639.com/zenon-website-ideas/option-4/architecture/" />
+  <meta property="og:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How It Works — Zenon Dual-Ledger Visualizer" />
+  <meta name="twitter:description" content="Watch Zenon's feeless Dual-Ledger in motion: asynchronous account chains anchored every 10 seconds by Momentum." />
+  <meta name="twitter:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="stylesheet" href="../site.css" />
+  <style>
+    .page-head {
+      padding: clamp(44px, 6.5vh, 72px) 0 28px;
+    }
+
+    .viz-shell {
+      overflow: hidden;
+    }
+
+    .viz-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .viz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      color: var(--fg-primary);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn.is-send {
+      border-color: rgba(0, 213, 87, 0.42);
+      background: rgba(0, 213, 87, 0.12);
+      color: var(--znn-ink);
+    }
+
+    .ctrl-btn.is-burst {
+      border-color: rgba(29, 184, 158, 0.42);
+      background: rgba(29, 184, 158, 0.12);
+      color: var(--teal-ink);
+    }
+
+    .ctrl-btn.is-plasma {
+      border-color: rgba(91, 157, 255, 0.42);
+      background: rgba(0, 97, 235, 0.12);
+      color: var(--qsr-ink);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .mode-switch button {
+      height: 26px;
+      padding: 0 11px;
+      border-radius: 999px;
+      color: var(--fg-muted);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .mode-switch button[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--fg-primary);
+      box-shadow: inset 0 0 0 1px var(--border-default);
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      background: var(--bg-subtle);
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .canvas-stage { height: 380px; }
+    }
+
+    .viz-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 13.5px;
+      color: var(--fg-secondary);
+    }
+
+    .caption-text {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 320px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    /* Editorial Story Chapters (NOT docs) */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 4vw, 44px);
+    }
+
+    .story-item {
+      padding-top: 22px;
+      border-top: 1px solid var(--border-default);
+    }
+
+    .story-item h2 {
+      margin: 12px 0 10px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .story-item p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: var(--fg-secondary);
+    }
+
+    @media (max-width: 840px) {
+      .story-grid { grid-template-columns: 1fr; }
+    }
+
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .docs-nudge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+
+    .docs-nudge a {
+      color: var(--znn-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../" class="brand" aria-label="Zenon Home">
+        <svg viewBox="0 0 48 77" fill="none" aria-hidden="true">
+          <path d="M47.9838 0H0V9.4339H30.8722L0 28.627V39.2971V77H8.3697V52.8623L39.4685 77H48V29.9282H15.7518L47.9838 9.3038V0ZM39.4685 39.2971L39.4847 64.4595L8.3697 39.3296V39.2971H39.4685Z" fill="#00D557"/>
+        </svg>
+        <span>Zenon</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../bitcoin/">Bitcoin</a>
+        <a href="./" aria-current="page">How It Works</a>
+        <a href="../start/">Start</a>
+        <a href="../ecosystem/">Ecosystem</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a href="../start/" class="nav-cta">Get Syrius</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Open navigation">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <a href="../">Home</a>
+      <a href="../bitcoin/">Bitcoin</a>
+      <a href="./" aria-current="page">How It Works</a>
+      <a href="../start/">Start</a>
+      <a href="../ecosystem/">Ecosystem</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="ambient-hero page-head">
+      <div class="dot-backdrop" aria-hidden="true"></div>
+      <div class="wrap" style="position:relative; z-index:2;">
+        <p class="kicker">How It Works · Interactive Dual-Ledger</p>
+        <h1 class="display-lg" style="margin-top:14px;">Two ledgers. Zero traffic jams.</h1>
+        <p class="lead" style="margin-top:16px;">
+          Every account writes to its own asynchronous chain. Every ten seconds, Momentum seals the network into one compact, verifiable heartbeat.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding: 8px 0 clamp(56px, 8vh, 88px);">
+      <div class="wrap">
+        <div class="surface-panel viz-shell">
+          <div class="viz-bar">
+            <div class="viz-controls">
+              <button type="button" id="btn-send" class="ctrl-btn is-send">+ Send Feeless Tx</button>
+              <button type="button" id="btn-burst" class="ctrl-btn is-burst">Parallel Burst</button>
+              <button type="button" id="btn-plasma" class="ctrl-btn is-plasma">⚡ Fuse Plasma</button>
+              <button type="button" id="btn-pause" class="ctrl-btn">Pause</button>
+            </div>
+
+            <div class="mode-switch" role="group" aria-label="Visualizer data source">
+              <button type="button" id="mode-sim" aria-pressed="true">Sim Lab</button>
+              <button type="button" id="mode-live" aria-pressed="false">Live Mainnet</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="dl-canvas" aria-label="Interactive Dual-Ledger visualization showing asynchronous account chains anchored to the Momentum chain"></canvas>
+          </div>
+
+          <div class="viz-caption">
+            <p class="caption-text">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="viz-narration">Click any block or Momentum to inspect cryptographic links—or fire a feeless transaction above.</span>
+            </p>
+            <div class="legend" aria-label="Legend">
+              <span><i class="swatch" style="background:#2ee672"></i>Send (S)</span>
+              <span><i class="swatch" style="background:#1db89e"></i>Receive (R)</span>
+              <span><i class="swatch" style="background:#5b9dff"></i>Plasma (C)</span>
+              <span><i class="swatch" style="background:#dab544"></i>Pending Seal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band section-subtle">
+      <div class="wrap">
+        <div class="story-grid">
+          <article class="story-item">
+            <p class="kicker">01 · Block-Lattice</p>
+            <h2>Your own lane.</h2>
+            <p>On most blockchains, everyone fights for space inside one crowded queue. On Zenon, every account owns its own lightweight chain—so sending and receiving happen asynchronously.</p>
+          </article>
+
+          <article class="story-item">
+            <p class="kicker">02 · Momentum Spine</p>
+            <h2>One 10-second seal.</h2>
+            <p>Independent Pillars gather recent account-chain heads and stamp them into a single ordered Momentum block. Light clients only need to check compact proofs—not replay the whole history.</p>
+          </article>
+
+          <article class="story-item">
+            <p class="kicker">03 · Refundable Plasma</p>
+            <h2>Speed without gas fees.</h2>
+            <p>Instead of burning coins on every coffee or swap, you fuse QSR into Plasma to unlock feeless bandwidth. Done transacting? Un-fuse and take 100% of your QSR back.</p>
+          </article>
+        </div>
+
+        <div class="pager" style="margin-top:56px;">
+          <p class="docs-nudge">
+            Looking for RPC methods or node specs? Visit <a href="https://docs.zenon.network" target="_blank" rel="noopener noreferrer">docs.zenon.network ↗</a>
+          </p>
+          <div class="btn-row">
+            <a href="../bitcoin/" class="btn-primary btn-sm">Next: Bitcoin &amp; Vision →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-note">Zenon Network · Fair launch. Zero VC. Zero analytics.</p>
+      <div class="footer-links">
+        <a href="https://github.com/zenon-network" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://discord.com/invite/zenonnetwork" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a href="https://x.com/Zenon_Network" target="_blank" rel="noopener noreferrer">X ↗</a>
+        <a href="https://docs.zenon.network" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initOption4Page } from '../site.js';
+    import { fetchFrontierHeight } from '../../assets/shared.js';
+
+    initOption4Page('../../');
+
+    // =========================================================================
+    // Dual-Ledger Interactive Visualizer
+    // Faithfully matches zenon.network's overlap-free Block-Lattice + Momentum
+    // physics, S/R/C pills, async packet arcs, anchoring sparks, NEXT MOM slot,
+    // and live click-to-inspect relationship beams.
+    // =========================================================================
+    const canvas = document.getElementById('dl-canvas');
+    const ctx = canvas.getContext('2d');
+    const narration = document.getElementById('viz-narration');
+    const btnSend = document.getElementById('btn-send');
+    const btnBurst = document.getElementById('btn-burst');
+    const btnPlasma = document.getElementById('btn-plasma');
+    const btnPause = document.getElementById('btn-pause');
+    const btnSim = document.getElementById('mode-sim');
+    const btnLive = document.getElementById('mode-live');
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const LAB_PILLARS = ['Pillar A', 'Pillar B', 'Pillar C', 'Pillar D'];
+    const PLASMA_PER_QSR = 2100;
+    const BASE_TX_PLASMA = 21000;
+    const MOM_SPEED = 35; // px/s
+    const LAB_MOM_INTERVAL = 3.8; // 3.8 * 35 = 133px spacing (> 118px card width => zero overlap!)
+    const LIVE_MOM_INTERVAL = 10;
+    const MIN_MOM_GAP = 134; // strictly > momW (118) + 16px margin
+    const MIN_BLOCK_GAP = 54; // strictly > blockW (44) + 10px margin
+
+    let width = 960;
+    let height = 460;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let mode = 'lab'; // 'lab' | 'live'
+    let paused = false;
+    let simTime = 0;
+    let momClock = 0;
+    let momScrollPos = 0;
+    let frontierHeight = 8;
+    let pillarCursor = 8;
+    let seq = 1;
+    let ambientTimer = 1.6;
+    let livePollTimer = null;
+
+    let lanes = [];
+    let momentums = [];
+    let arcs = [];
+    let sparks = [];
+    let pendingSlotBlockIds = [];
+    let scheduledReceives = [];
+    let hitBoxes = [];
+    let selection = null; // { kind: 'account' | 'momentum', id: string } | null
+    let hovered = null;
+
+    let dotGridCache = null;
+
+    function resolvePalette() {
+      const s = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const tok = (k, fb) => s.getPropertyValue(k).trim() || fb;
+
+      const bg = tok('--bg-subtle', isLight ? '#eaecea' : '#121312');
+      const surface = tok('--bg-surface', isLight ? '#ffffff' : '#181a19');
+      const elevated = tok('--bg-elevated', isLight ? '#f7f8f7' : '#212422');
+      const fg = tok('--fg-primary', isLight ? '#141614' : '#f1f4f1');
+      const secondary = tok('--fg-secondary', isLight ? '#434943' : '#a5aaa5');
+      const muted = tok('--fg-muted', isLight ? '#5c635c' : '#848c85');
+      const send = tok('--znn-ink', isLight ? '#0d632c' : '#2ee672');
+      const sendBright = '#00d557';
+      const receive = '#1db89e';
+      const receiveText = tok('--teal-ink', isLight ? '#0d7463' : '#22d3b7');
+      const contract = tok('--qsr-ink', isLight ? '#0046ad' : '#5b9dff');
+      const warning = tok('--warning', isLight ? '#8a6100' : '#dab544');
+      const pink = isLight ? '#be1871' : '#ff5fb3';
+
+      return {
+        isLight,
+        bg,
+        bgTransparent: isLight ? 'rgba(234, 236, 234, 0)' : 'rgba(18, 19, 18, 0)',
+        dotGrid: isLight ? 'rgba(20, 22, 20, 0.08)' : 'rgba(255, 255, 255, 0.055)',
+        divider: isLight ? 'rgba(20, 22, 20, 0.09)' : 'rgba(255, 255, 255, 0.075)',
+        railLine: isLight ? 'rgba(20, 22, 20, 0.22)' : 'rgba(255, 255, 255, 0.19)',
+        zoneLabel: secondary,
+        blockFill: elevated,
+        blockFillMuted: surface,
+        blockBorder: isLight ? 'rgba(20, 22, 20, 0.16)' : 'rgba(255, 255, 255, 0.13)',
+        blockText: fg,
+        plateBg: isLight ? 'rgba(255, 255, 255, 0.96)' : 'rgba(24, 26, 25, 0.94)',
+        plateBorder: isLight ? 'rgba(20, 22, 20, 0.15)' : 'rgba(255, 255, 255, 0.11)',
+        plateText: fg,
+        plateSub: secondary,
+        send,
+        sendBright,
+        sendGlow: isLight ? 'rgba(0, 213, 87, 0.20)' : 'rgba(0, 213, 87, 0.26)',
+        receive,
+        receiveText,
+        receiveGlow: isLight ? 'rgba(29, 184, 158, 0.20)' : 'rgba(29, 184, 158, 0.26)',
+        contract,
+        contractGlow: isLight ? 'rgba(0, 97, 235, 0.18)' : 'rgba(91, 157, 255, 0.26)',
+        plasmaMeter: receive,
+        plasmaText: receiveText,
+        plasmaMeterBg: isLight ? 'rgba(20, 22, 20, 0.10)' : 'rgba(241, 244, 241, 0.12)',
+        pink,
+        warning,
+        warningBg: isLight ? 'rgba(138, 97, 0, 0.14)' : 'rgba(218, 181, 68, 0.14)',
+        warningBorder: isLight ? 'rgba(138, 97, 0, 0.42)' : 'rgba(218, 181, 68, 0.42)',
+        momentumFill: surface,
+        momentumBorder: isLight ? 'rgba(20, 22, 20, 0.16)' : 'rgba(255, 255, 255, 0.12)',
+        momentumText: fg,
+        momentumSub: muted,
+        sealTop: isLight ? send : sendBright,
+        sealBottom: send,
+        sealInk: isLight ? '#ffffff' : '#04140a',
+        ghostBorder: isLight ? 'rgba(21, 128, 61, 0.42)' : 'rgba(0, 213, 87, 0.38)',
+        simBadgeBg: isLight ? 'rgba(138, 97, 0, 0.14)' : 'rgba(218, 181, 68, 0.13)',
+        simBadgeBorder: isLight ? 'rgba(138, 97, 0, 0.42)' : 'rgba(218, 181, 68, 0.38)',
+        simBadgeText: warning,
+        liveBadgeBg: isLight ? 'rgba(13, 99, 44, 0.13)' : 'rgba(0, 213, 87, 0.13)',
+        liveBadgeBorder: isLight ? 'rgba(13, 99, 44, 0.40)' : 'rgba(0, 213, 87, 0.38)',
+        liveBadgeText: send,
+        youBg: isLight ? 'rgba(13, 99, 44, 0.15)' : 'rgba(0, 213, 87, 0.18)',
+        youText: send,
+      };
+    }
+
+    function drawRoundedRect(x, y, w, h, r) {
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(x, y, w, h, r);
+      } else {
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+    }
+
+    function getOffscreenDotGrid(w, h, p) {
+      if (
+        dotGridCache &&
+        dotGridCache.w === w &&
+        dotGridCache.h === h &&
+        dotGridCache.dpr === dpr &&
+        dotGridCache.bg === p.bg
+      ) {
+        return dotGridCache.canvas;
+      }
+      const off = dotGridCache?.canvas || document.createElement('canvas');
+      off.width = Math.max(1, Math.round(w * dpr));
+      off.height = Math.max(1, Math.round(h * dpr));
+      const octx = off.getContext('2d');
+      octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      octx.fillStyle = p.bg;
+      octx.fillRect(0, 0, w, h);
+      octx.fillStyle = p.dotGrid;
+      for (let gx = 16; gx < w; gx += 24) {
+        for (let gy = 16; gy < h; gy += 24) {
+          octx.fillRect(gx, gy, 1.25, 1.25);
+        }
+      }
+      dotGridCache = { canvas: off, w, h, dpr, bg: p.bg };
+      return off;
+    }
+
+    function colorForKind(kind, p) {
+      if (kind === 'send') return p.send;
+      if (kind === 'receive') return p.receive;
+      return p.contract;
+    }
+
+    function glowForKind(kind, p) {
+      if (kind === 'send') return p.sendGlow;
+      if (kind === 'receive') return p.receiveGlow;
+      return p.contractGlow;
+    }
+
+    function getLane(id) {
+      return lanes.find((l) => l.id === id);
+    }
+
+    function findBlock(id) {
+      for (const l of lanes) {
+        const b = l.blocks.find((x) => x.id === id);
+        if (b) return b;
+      }
+      return null;
+    }
+
+    function findMomentum(id) {
+      return momentums.find((m) => m.id === id) || null;
+    }
+
+    function getRelatedIds(sel) {
+      const accountIds = new Set();
+      const momentumIds = new Set();
+      if (!sel) return { accountIds, momentumIds };
+      if (sel.kind === 'momentum') {
+        const mom = findMomentum(sel.id);
+        if (mom) {
+          momentumIds.add(mom.id);
+          mom.anchoredBlockIds.forEach((aid) => accountIds.add(aid));
+        }
+      } else {
+        const b = findBlock(sel.id);
+        if (b) {
+          accountIds.add(b.id);
+          if (b.pairedBlockId) accountIds.add(b.pairedBlockId);
+          if (b.momentumId) momentumIds.add(b.momentumId);
+        }
+      }
+      return { accountIds, momentumIds };
+    }
+
+    function initLabState() {
+      mode = 'lab';
+      simTime = 0;
+      momScrollPos = 0;
+      momClock = 0;
+      frontierHeight = 8;
+      pillarCursor = 8;
+      arcs = [];
+      sparks = [];
+      pendingSlotBlockIds = [];
+      scheduledReceives = [];
+      selection = null;
+      ambientTimer = 1.4;
+
+      lanes = [
+        {
+          id: 'alice',
+          label: 'Alice · z1q9…k4m',
+          shortLabel: 'Alice',
+          role: 'user',
+          y: 0,
+          scrollPos: 0,
+          velocity: 36,
+          targetVelocity: 40,
+          velTimer: 2.6,
+          fusedQsr: 30,
+          plasmaMax: 30 * PLASMA_PER_QSR,
+          plasmaCurrent: 30 * PLASMA_PER_QSR,
+          powActive: false,
+          powProgress: 0,
+          blocks: [],
+        },
+        {
+          id: 'bob',
+          label: 'Bob · z1qp…7nx',
+          shortLabel: 'Bob',
+          role: 'user',
+          y: 0,
+          scrollPos: 0,
+          velocity: 30,
+          targetVelocity: 34,
+          velTimer: 3.1,
+          fusedQsr: 20,
+          plasmaMax: 42000,
+          plasmaCurrent: 42000,
+          powActive: false,
+          powProgress: 0,
+          blocks: [],
+        },
+        {
+          id: 'embedded',
+          label: 'Embedded · Plasma',
+          shortLabel: 'Plasma',
+          role: 'contract',
+          y: 0,
+          scrollPos: 0,
+          velocity: 26,
+          targetVelocity: 29,
+          velTimer: 3.5,
+          fusedQsr: 0,
+          plasmaMax: 0,
+          plasmaCurrent: 0,
+          powActive: false,
+          powProgress: 0,
+          blocks: [],
+        },
+        {
+          id: 'charlie',
+          label: 'Charlie · z1qz…2rw',
+          shortLabel: 'Charlie',
+          role: 'user',
+          y: 0,
+          scrollPos: 0,
+          velocity: 42,
+          targetVelocity: 34,
+          velTimer: 2.3,
+          fusedQsr: 50,
+          plasmaMax: 105000,
+          plasmaCurrent: 105000,
+          powActive: false,
+          powProgress: 0,
+          blocks: [],
+        },
+      ];
+
+      // Seed cleanly spaced Momentums (#1..#8) strictly MIN_MOM_GAP apart
+      momentums = [];
+      for (let h = 1; h <= 8; h++) {
+        const offsetFromHead = 8 - h;
+        momentums.push({
+          id: `sim-mom-${h}`,
+          height: h,
+          producerName: LAB_PILLARS[(h - 1) % LAB_PILLARS.length],
+          anchoredBlockIds: [],
+          anchoredCount: 0,
+          worldX: -offsetFromHead * MIN_MOM_GAP,
+          bornAt: -10,
+          isRealMainnet: false,
+        });
+      }
+
+      // Seed initial confirmed pairs spaced comfortably apart on each lane
+      const seeds = [
+        { from: 'alice', to: 'bob', amount: '12.5 ZNN', momIdx: 3, offset: -360, isContract: false },
+        { from: 'charlie', to: 'embedded', amount: '50 QSR', momIdx: 4, offset: -290, isContract: true },
+        { from: 'bob', to: 'alice', amount: '500 sats', momIdx: 5, offset: -216, isContract: false },
+        { from: 'alice', to: 'embedded', amount: '20 QSR', momIdx: 6, offset: -140, isContract: true },
+        { from: 'charlie', to: 'bob', amount: '1,200 sats', momIdx: 7, offset: -68, isContract: false },
+      ];
+
+      for (const sp of seeds) {
+        const fromLane = getLane(sp.from);
+        const toLane = getLane(sp.to);
+        const mom = momentums[sp.momIdx];
+        const sendId = `ab-${seq++}`;
+        const recvId = `ab-${seq++}`;
+
+        const lastFromX = fromLane.blocks.length ? fromLane.blocks[fromLane.blocks.length - 1].worldX : -9999;
+        const sendX = Math.max(sp.offset, lastFromX + MIN_BLOCK_GAP);
+        const lastToX = toLane.blocks.length ? toLane.blocks[toLane.blocks.length - 1].worldX : -9999;
+        const recvX = Math.max(sendX + 34, lastToX + MIN_BLOCK_GAP);
+
+        const sendBlock = {
+          id: sendId,
+          kind: sp.isContract ? 'contract' : 'send',
+          laneId: fromLane.id,
+          fromName: fromLane.shortLabel,
+          toName: toLane.shortLabel,
+          amountLabel: sp.amount,
+          pairedBlockId: recvId,
+          momentumId: mom.id,
+          momentumHeight: mom.height,
+          status: 'confirmed',
+          worldX: sendX,
+          bornAt: -10,
+        };
+
+        const recvBlock = {
+          id: recvId,
+          kind: sp.isContract ? 'contract' : 'receive',
+          laneId: toLane.id,
+          fromName: fromLane.shortLabel,
+          toName: toLane.shortLabel,
+          amountLabel: sp.amount,
+          pairedBlockId: sendId,
+          momentumId: mom.id,
+          momentumHeight: mom.height,
+          status: 'confirmed',
+          worldX: recvX,
+          bornAt: -10,
+        };
+
+        fromLane.blocks.push(sendBlock);
+        toLane.blocks.push(recvBlock);
+        mom.anchoredBlockIds.push(sendId, recvId);
+        mom.anchoredCount = mom.anchoredBlockIds.length;
+
+        arcs.push({
+          id: `arc-${seq++}`,
+          sendBlockId: sendId,
+          receiveBlockId: recvId,
+          fromLaneId: fromLane.id,
+          toLaneId: toLane.id,
+          sendWorldX: sendX,
+          bornAt: -10,
+          duration: 0.72,
+          delivered: true,
+          kind: sp.isContract ? 'contract' : 'transfer',
+          amountLabel: sp.amount,
+        });
+      }
+    }
+
+    function spawnBlock({ lane, toLane, kind, amountLabel, pairedBlockId = null }) {
+      const lastX = lane.blocks.length ? lane.blocks[lane.blocks.length - 1].worldX : lane.scrollPos - 90;
+      const worldX = Math.max(lane.scrollPos, lastX + MIN_BLOCK_GAP);
+      if (worldX > lane.scrollPos) {
+        lane.scrollPos = worldX;
+      }
+
+      const node = {
+        id: `ab-${seq++}`,
+        kind,
+        laneId: lane.id,
+        fromName: kind === 'receive' ? toLane.shortLabel : lane.shortLabel,
+        toName: kind === 'receive' ? lane.shortLabel : toLane.shortLabel,
+        amountLabel,
+        pairedBlockId,
+        momentumId: null,
+        momentumHeight: null,
+        status: 'pending',
+        worldX,
+        bornAt: simTime,
+      };
+
+      lane.blocks.push(node);
+      if (lane.blocks.length > 32) lane.blocks.shift();
+
+      const slotIdx = (pendingSlotBlockIds.length + sparks.length) % 18;
+      sparks.push({
+        id: `sp-${seq++}`,
+        blockId: node.id,
+        laneId: lane.id,
+        sourceWorldX: worldX,
+        bornAt: simTime,
+        duration: 0.72 + Math.random() * 0.25,
+        targetSlot: slotIdx,
+        kind,
+        arrived: false,
+      });
+
+      return node;
+    }
+
+    function triggerSend(fromId = 'alice', toId = 'bob', amountLabel = null, silent = false) {
+      const fromLane = getLane(fromId);
+      const toLane = getLane(toId);
+      if (!fromLane || !toLane) return;
+
+      const samples = ['250 sats', '12.5 ZNN', '1,500 sats', '4.8 ZNN', '500 sats'];
+      const amt = amountLabel || samples[Math.floor(Math.random() * samples.length)];
+
+      // If Alice is low on Plasma, show lightweight PoW charging ring (still $0 gas!)
+      if (fromLane.id === 'alice' && fromLane.plasmaCurrent < BASE_TX_PLASMA) {
+        if (!fromLane.powActive) {
+          fromLane.powActive = true;
+          fromLane.powProgress = 0;
+          if (!silent) {
+            narration.textContent = 'Plasma depleted — running lightweight client-side PoW anti-spam ($0.00 fee). Fuse Plasma to recharge instant speed.';
+          }
+        }
+        return;
+      }
+
+      if (fromLane.plasmaCurrent >= BASE_TX_PLASMA) {
+        fromLane.plasmaCurrent = Math.max(0, fromLane.plasmaCurrent - BASE_TX_PLASMA);
+      }
+
+      const sendBlock = spawnBlock({
+        lane: fromLane,
+        toLane,
+        kind: 'send',
+        amountLabel: amt,
+      });
+
+      const delay = 0.65 + Math.random() * 0.35;
+      arcs.push({
+        id: `arc-${seq++}`,
+        sendBlockId: sendBlock.id,
+        receiveBlockId: null,
+        fromLaneId: fromLane.id,
+        toLaneId: toLane.id,
+        sendWorldX: sendBlock.worldX,
+        bornAt: simTime,
+        duration: delay,
+        delivered: false,
+        kind: 'transfer',
+        amountLabel: amt,
+      });
+
+      scheduledReceives.push({
+        dueAt: simTime + delay,
+        sendBlock,
+        toLaneId: toLane.id,
+        amountLabel: amt,
+        isContract: false,
+      });
+
+      if (arcs.length > 16) arcs.shift();
+
+      if (!silent) {
+        narration.textContent = `${fromLane.shortLabel} sent ${amt} → ${toLane.shortLabel} asynchronously ($0.00 fee via refundable Plasma).`;
+      }
+    }
+
+    function triggerFusePlasma() {
+      const alice = getLane('alice');
+      const embedded = getLane('embedded');
+      if (!alice || !embedded) return;
+
+      alice.fusedQsr = Math.min(100, alice.fusedQsr + 20);
+      alice.plasmaMax = alice.fusedQsr * PLASMA_PER_QSR;
+      alice.plasmaCurrent = alice.plasmaMax;
+      alice.powActive = false;
+      alice.powProgress = 0;
+
+      const cBlock = spawnBlock({
+        lane: alice,
+        toLane: embedded,
+        kind: 'contract',
+        amountLabel: `+20 QSR`,
+      });
+
+      const delay = 0.55;
+      arcs.push({
+        id: `arc-${seq++}`,
+        sendBlockId: cBlock.id,
+        receiveBlockId: null,
+        fromLaneId: alice.id,
+        toLaneId: embedded.id,
+        sendWorldX: cBlock.worldX,
+        bornAt: simTime,
+        duration: delay,
+        delivered: false,
+        kind: 'contract',
+        amountLabel: `+20 QSR`,
+      });
+
+      scheduledReceives.push({
+        dueAt: simTime + delay,
+        sendBlock: cBlock,
+        toLaneId: embedded.id,
+        amountLabel: `${alice.fusedQsr} QSR`,
+        isContract: true,
+      });
+
+      if (arcs.length > 16) arcs.shift();
+      narration.textContent = `Alice fused +20 QSR (${alice.plasmaMax.toLocaleString('en-US')} Plasma) — 100% refundable whenever you un-fuse.`;
+    }
+
+    function triggerBurst() {
+      const pairs = [
+        ['alice', 'bob', '250 sats'],
+        ['charlie', 'alice', '9.5 ZNN'],
+        ['bob', 'charlie', '1,000 sats'],
+        ['charlie', 'bob', '14.2 ZNN'],
+        ['alice', 'charlie', '500 sats'],
+      ];
+      pairs.forEach(([from, to, amt]) => triggerSend(from, to, amt, true));
+      narration.textContent = '5 parallel feeless transactions fired across independent account chains — zero mempool congestion, zero overlaps.';
+    }
+
+    function sealMomentum(customHeight = null, isLive = false) {
+      momClock = 0;
+      frontierHeight = customHeight ?? (frontierHeight + 1);
+      const producerName = isLive ? 'Mainnet Pillar' : LAB_PILLARS[pillarCursor++ % LAB_PILLARS.length];
+      const momId = `${isLive ? 'live' : 'sim'}-mom-${frontierHeight}`;
+
+      // Advance previously anchored blocks to confirmed
+      for (const lane of lanes) {
+        for (const b of lane.blocks) {
+          if (b.status === 'anchored') b.status = 'confirmed';
+        }
+      }
+
+      const anchoredIds = Array.from(new Set(pendingSlotBlockIds));
+      for (const lane of lanes) {
+        for (const b of lane.blocks) {
+          if (b.status === 'pending' && simTime - b.bornAt > 0.35) {
+            if (!anchoredIds.includes(b.id)) anchoredIds.push(b.id);
+          }
+        }
+      }
+
+      for (const bid of anchoredIds) {
+        const b = findBlock(bid);
+        if (b && b.status === 'pending') {
+          b.status = 'anchored';
+          b.momentumId = momId;
+          b.momentumHeight = frontierHeight;
+        }
+      }
+      pendingSlotBlockIds = [];
+
+      // Strictly enforce MIN_MOM_GAP so Momentum cards NEVER overlap!
+      const prevX = momentums.length ? momentums[momentums.length - 1].worldX : momScrollPos - MIN_MOM_GAP;
+      const worldX = Math.max(momScrollPos, prevX + MIN_MOM_GAP);
+      momScrollPos = worldX;
+
+      momentums.push({
+        id: momId,
+        height: frontierHeight,
+        producerName,
+        anchoredBlockIds: anchoredIds,
+        anchoredCount: anchoredIds.length,
+        worldX,
+        bornAt: simTime,
+        isRealMainnet: isLive,
+      });
+
+      if (momentums.length > 22) momentums.shift();
+      if (isLive) {
+        narration.textContent = `Live Mainnet Momentum #${frontierHeight.toLocaleString('en-US')} observed via public Zenon RPC.`;
+      }
+    }
+
+    async function switchMode(nextMode) {
+      if (livePollTimer) {
+        clearInterval(livePollTimer);
+        livePollTimer = null;
+      }
+
+      if (nextMode === 'live') {
+        btnSim.setAttribute('aria-pressed', 'false');
+        btnLive.setAttribute('aria-pressed', 'true');
+        narration.textContent = 'Connecting to Zenon mainnet frontier via public RPC…';
+        const h = await fetchFrontierHeight();
+        if (h) {
+          mode = 'live';
+          selection = null;
+          momentums = [];
+          momScrollPos = 0;
+          momClock = 0;
+          frontierHeight = h;
+          for (let i = 5; i >= 0; i--) {
+            momentums.push({
+              id: `live-mom-${h - i}`,
+              height: h - i,
+              producerName: 'Mainnet Pillar',
+              anchoredBlockIds: [],
+              anchoredCount: 0,
+              worldX: -i * MIN_MOM_GAP,
+              bornAt: i === 0 ? simTime : -10,
+              isRealMainnet: true,
+            });
+          }
+          narration.textContent = `Live Mainnet synced at Momentum #${h.toLocaleString('en-US')} (~10s cadence).`;
+          livePollTimer = setInterval(async () => {
+            if (paused || mode !== 'live') return;
+            const latest = await fetchFrontierHeight();
+            if (latest && latest > frontierHeight) {
+              sealMomentum(latest, true);
+            }
+          }, 9000);
+        } else {
+          mode = 'lab';
+          btnSim.setAttribute('aria-pressed', 'true');
+          btnLive.setAttribute('aria-pressed', 'false');
+          narration.textContent = 'Public RPC unreachable right now — running in interactive Sim Lab.';
+        }
+      } else {
+        btnSim.setAttribute('aria-pressed', 'true');
+        btnLive.setAttribute('aria-pressed', 'false');
+        initLabState();
+        narration.textContent = 'Sim Lab active — fire feeless sends, run a parallel burst, or click any block to inspect.';
+      }
+    }
+
+    function step(dt) {
+      if (paused || reducedMotion) return;
+      simTime += dt;
+
+      const interval = mode === 'lab' ? LAB_MOM_INTERVAL : LIVE_MOM_INTERVAL;
+      momClock = Math.min(interval, momClock + dt);
+      const momSpeed = mode === 'lab' ? MOM_SPEED : MIN_MOM_GAP / LIVE_MOM_INTERVAL;
+      momScrollPos += momSpeed * dt;
+
+      // Asynchronous lane velocities & gradual Plasma regeneration
+      for (const lane of lanes) {
+        lane.velTimer -= dt;
+        if (lane.velTimer <= 0) {
+          lane.velTimer = 2.0 + Math.random() * 2.5;
+          lane.targetVelocity = lane.role === 'contract'
+            ? 22 + Math.random() * 12
+            : 28 + Math.random() * 20;
+        }
+        lane.velocity += (lane.targetVelocity - lane.velocity) * Math.min(1, dt * 1.8);
+        lane.scrollPos += lane.velocity * dt;
+
+        if (lane.plasmaMax > 0 && lane.plasmaCurrent < lane.plasmaMax) {
+          lane.plasmaCurrent = Math.min(lane.plasmaMax, lane.plasmaCurrent + lane.plasmaMax * 0.08 * dt);
+        }
+
+        // Alice PoW charging fallback when Plasma < 21k
+        if (lane.powActive) {
+          lane.powProgress += dt / 1.1;
+          if (lane.powProgress >= 1) {
+            lane.powActive = false;
+            lane.powProgress = 0;
+            const bob = getLane('bob');
+            const b = spawnBlock({ lane, toLane: bob, kind: 'send', amountLabel: '100 sats' });
+            const delay = 0.68;
+            arcs.push({
+              id: `arc-${seq++}`,
+              sendBlockId: b.id,
+              receiveBlockId: null,
+              fromLaneId: lane.id,
+              toLaneId: bob.id,
+              sendWorldX: b.worldX,
+              bornAt: simTime,
+              duration: delay,
+              delivered: false,
+              kind: 'transfer',
+              amountLabel: '100 sats',
+            });
+            scheduledReceives.push({
+              dueAt: simTime + delay,
+              sendBlock: b,
+              toLaneId: bob.id,
+              amountLabel: '100 sats',
+              isContract: false,
+            });
+            narration.textContent = 'Client-side PoW complete — sent 100 sats with $0.00 fee (no QSR required).';
+          }
+        }
+      }
+
+      // Deliver scheduled async Receive blocks
+      for (let i = scheduledReceives.length - 1; i >= 0; i--) {
+        const item = scheduledReceives[i];
+        if (simTime >= item.dueAt) {
+          scheduledReceives.splice(i, 1);
+          const toLane = getLane(item.toLaneId);
+          const fromLane = getLane(item.sendBlock.laneId);
+          if (toLane && fromLane) {
+            const recv = spawnBlock({
+              lane: toLane,
+              toLane: fromLane,
+              kind: item.isContract ? 'contract' : 'receive',
+              amountLabel: item.amountLabel,
+              pairedBlockId: item.sendBlock.id,
+            });
+            item.sendBlock.pairedBlockId = recv.id;
+            const arc = arcs.find((a) => a.sendBlockId === item.sendBlock.id);
+            if (arc) {
+              arc.receiveBlockId = recv.id;
+              arc.delivered = true;
+            }
+          }
+        }
+      }
+
+      // Advance anchoring sparks into the NEXT MOM ghost pool
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        if (simTime - sp.bornAt >= sp.duration) {
+          if (!pendingSlotBlockIds.includes(sp.blockId)) {
+            pendingSlotBlockIds.push(sp.blockId);
+          }
+          sparks.splice(i, 1);
+        }
+      }
+
+      // Sim Lab ambient traffic + Momentum sealing
+      if (mode === 'lab') {
+        ambientTimer -= dt;
+        if (ambientTimer <= 0) {
+          ambientTimer = 2.1 + Math.random() * 1.4;
+          const picks = [
+            ['alice', 'bob', '500 sats'],
+            ['bob', 'charlie', '8.2 ZNN'],
+            ['charlie', 'alice', '1,200 sats'],
+            ['bob', 'alice', '3.5 ZNN'],
+          ];
+          const [f, t, a] = picks[Math.floor(Math.random() * picks.length)];
+          if (f !== 'alice' || getLane('alice').plasmaCurrent >= BASE_TX_PLASMA) {
+            triggerSend(f, t, a, true);
+          }
+        }
+
+        if (momClock >= LAB_MOM_INTERVAL) {
+          sealMomentum();
+        }
+      }
+    }
+
+    function render() {
+      const p = resolvePalette();
+      const compact = width < 560;
+      hitBoxes = [];
+
+      // 1. Cached dot matrix background
+      const bgCanvas = getOffscreenDotGrid(width, height, p);
+      ctx.drawImage(bgCanvas, 0, 0, width, height);
+
+      // 2. Overlap-free layout geometry (matching zenon.network/canvasRenderer.ts)
+      const visibleLanes = compact ? lanes.slice(0, 3) : lanes;
+      const plateW = compact ? 112 : 168;
+      const contentLeft = plateW + 14;
+
+      const momW = compact ? 96 : 118;
+      const momH = compact ? 48 : 54;
+      const ghostW = compact ? 78 : 96;
+      const ghostH = momH;
+      const rightMargin = compact ? 10 : 14;
+      const ghostGap = compact ? 12 : 18;
+
+      const gxScreen = width - rightMargin - ghostW / 2;
+      const ghostLeft = gxScreen - ghostW / 2;
+      const momAnchorX = Math.max(contentLeft + momW / 2 + 8, ghostLeft - ghostGap - momW / 2);
+      const laneAnchorX = width - (compact ? 42 : 76);
+
+      const upperTop = 34;
+      const bridgeY = compact ? height - 112 : height - 124;
+      const momentumY = compact ? height - 48 : height - 54;
+      const laneAreaH = bridgeY - upperTop - 10;
+      const laneStep = laneAreaH / Math.max(1, visibleLanes.length);
+
+      visibleLanes.forEach((lane, i) => {
+        lane.y = upperTop + laneStep * (i + 0.5);
+      });
+
+      // 3. Top Header + Mode watermark badge
+      ctx.font = compact
+        ? '600 10px "JetBrains Mono", monospace'
+        : '600 10.5px "JetBrains Mono", monospace';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = p.zoneLabel;
+      ctx.fillText(
+        compact ? 'BLOCK-LATTICE' : 'BLOCK-LATTICE · ASYNCHRONOUS ACCOUNT CHAINS',
+        12,
+        17
+      );
+
+      const badgeLabel =
+        mode === 'lab'
+          ? (compact ? 'SIM · 3.8S' : 'SIMULATION · 3.8S CADENCE')
+          : (compact ? 'LIVE · RPC' : 'LIVE MAINNET · RPC-OBSERVED');
+      ctx.font = '600 10px "JetBrains Mono", monospace';
+      const badgeW = ctx.measureText(badgeLabel).width + 16;
+      const badgeH = 19;
+      const badgeX = width - rightMargin - badgeW;
+      const badgeY = 7.5;
+
+      drawRoundedRect(badgeX, badgeY, badgeW, badgeH, 9.5);
+      ctx.fillStyle = mode === 'lab' ? p.simBadgeBg : p.liveBadgeBg;
+      ctx.fill();
+      ctx.strokeStyle = mode === 'lab' ? p.simBadgeBorder : p.liveBadgeBorder;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = mode === 'lab' ? p.simBadgeText : p.liveBadgeText;
+      ctx.textAlign = 'center';
+      ctx.fillText(badgeLabel, badgeX + badgeW / 2, badgeY + badgeH / 2 + 0.5);
+
+      // 4. Middle Commitment Bridge divider + progress hairline + countdown
+      const interval = mode === 'lab' ? LAB_MOM_INTERVAL : LIVE_MOM_INTERVAL;
+      const progress = Math.min(1, momClock / interval);
+
+      ctx.strokeStyle = p.divider;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(12, bridgeY);
+      ctx.lineTo(width - 12, bridgeY);
+      ctx.stroke();
+
+      const barW = Math.max(40, ghostLeft - contentLeft);
+      ctx.save();
+      ctx.fillStyle = p.sendBright;
+      ctx.globalAlpha = 0.65;
+      ctx.fillRect(contentLeft, bridgeY - 0.75, barW * progress, 1.5);
+      ctx.restore();
+
+      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = p.zoneLabel;
+      ctx.textAlign = 'left';
+      ctx.fillText(
+        mode === 'live'
+          ? (compact ? 'META-DAG · LIVE ~10S' : 'META-DAG COMMITMENT · LIVE ~10S CADENCE')
+          : (compact ? 'META-DAG · SIM 3.8S' : 'META-DAG COMMITMENT · SIM 3.8S (MAINNET ~10S)'),
+        12,
+        bridgeY + 14
+      );
+
+      ctx.textAlign = 'right';
+      const rem = Math.max(0, interval - momClock);
+      ctx.fillStyle = p.send;
+      ctx.fillText(
+        mode === 'live' ? `NEXT PULSE ~${rem.toFixed(1)}S` : `SEAL IN ${rem.toFixed(1)}S`,
+        width - rightMargin,
+        bridgeY + 14
+      );
+
+      // Selection highlight helpers
+      const related = getRelatedIds(selection);
+      const hasSel = selection !== null;
+      const camM = momScrollPos - momAnchorX;
+      const accountPos = new Map();
+      const momentumPos = new Map();
+      const blockW = compact ? 36 : 44;
+      const blockH = compact ? 23 : 26;
+
+      // Clip scrollable chain area cleanly to the right of pinned label plates
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(contentLeft - 6, upperTop - 4, width - contentLeft + 6, height - upperTop + 4);
+      ctx.clip();
+
+      // --- ZONE 1: ASYNCHRONOUS ACCOUNT CHAINS ---
+      for (const lane of visibleLanes) {
+        const camL = lane.scrollPos - laneAnchorX;
+
+        ctx.strokeStyle = p.divider;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(contentLeft, lane.y);
+        ctx.lineTo(width - rightMargin, lane.y);
+        ctx.stroke();
+
+        // Links between consecutive account blocks
+        if (lane.blocks.length > 1) {
+          ctx.strokeStyle = p.railLine;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          for (let i = 1; i < lane.blocks.length; i++) {
+            const x1 = lane.blocks[i - 1].worldX - camL;
+            const x2 = lane.blocks[i].worldX - camL;
+            if (x2 < contentLeft - 48 || x1 > width + 48) continue;
+            ctx.moveTo(x1 + blockW / 2, lane.y);
+            ctx.lineTo(x2 - blockW / 2, lane.y);
+          }
+          ctx.stroke();
+        }
+
+        // Compact S / R / C pills
+        for (const b of lane.blocks) {
+          const sx = b.worldX - camL;
+          if (sx < contentLeft - 52 || sx > width + 52) continue;
+          accountPos.set(b.id, { x: sx, y: lane.y, block: b });
+
+          const age = Math.max(0, simTime - b.bornAt);
+          const pop = reducedMotion ? 1 : 1 + 0.14 * Math.max(0, 1 - age / 0.28);
+          const freshGlow = reducedMotion ? 0 : Math.max(0, 1 - age / 1.1);
+          const isSelected = selection?.kind === 'account' && selection.id === b.id;
+          const isHovered = hovered?.kind === 'account' && hovered.id === b.id;
+          const isRelated = related.accountIds.has(b.id);
+
+          const bw = blockW * pop;
+          const bh = blockH * pop;
+          const bx = sx - bw / 2;
+          const by = lane.y - bh / 2;
+          const accent = colorForKind(b.kind, p);
+          const glow = glowForKind(b.kind, p);
+
+          ctx.save();
+          if (hasSel && !isRelated) ctx.globalAlpha = 0.35;
+
+          if (isSelected || isRelated || isHovered || freshGlow > 0.05) {
+            const pad = isSelected ? 4 : isRelated || isHovered ? 3 : 3 * freshGlow;
+            drawRoundedRect(bx - pad, by - pad, bw + pad * 2, bh + pad * 2, 8);
+            ctx.fillStyle = glow;
+            ctx.fill();
+          }
+
+          drawRoundedRect(bx, by, bw, bh, 6);
+          ctx.fillStyle = b.status === 'pending' ? p.blockFill : p.blockFillMuted;
+          ctx.fill();
+
+          if (b.status === 'pending') ctx.setLineDash([3, 2]);
+          ctx.strokeStyle =
+            isSelected || isRelated || isHovered || freshGlow > 0.05
+              ? accent
+              : b.status === 'pending'
+                ? p.warning
+                : p.blockBorder;
+          ctx.lineWidth = isSelected ? 2 : isRelated || isHovered ? 1.5 : 1;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Left accent stripe
+          ctx.fillStyle = accent;
+          drawRoundedRect(bx + 2.5, by + 4, 2.5, bh - 8, 1.5);
+          ctx.fill();
+
+          // Glyph ('S', 'R', 'C')
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const glyphAccent = b.kind === 'receive' ? p.receiveText : accent;
+          ctx.fillStyle = isSelected || isRelated || freshGlow > 0.1 ? glyphAccent : p.blockText;
+          ctx.fillText(b.kind === 'send' ? 'S' : b.kind === 'receive' ? 'R' : 'C', sx + 1.5, lane.y + 0.5);
+
+          // Tiny anchored/confirmed status dot
+          if (b.status === 'confirmed' || b.status === 'anchored') {
+            ctx.beginPath();
+            ctx.arc(bx + bw - 5.5, by + 5.5, 2.1, 0, Math.PI * 2);
+            ctx.fillStyle = b.status === 'confirmed' ? p.send : p.receive;
+            ctx.fill();
+          }
+          ctx.restore();
+
+          hitBoxes.push({ kind: 'account', id: b.id, x: bx - 3, y: by - 3, w: bw + 6, h: bh + 6 });
+        }
+
+        // Alice PoW ring
+        if (lane.powActive) {
+          const rx = laneAnchorX + 20;
+          const ry = lane.y;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(rx, ry, 13, 0, Math.PI * 2);
+          ctx.strokeStyle = p.divider;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(rx, ry, 13, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, lane.powProgress));
+          ctx.strokeStyle = p.pink;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.font = '700 9px "JetBrains Mono", monospace';
+          ctx.fillStyle = p.pink;
+          ctx.textAlign = 'center';
+          ctx.fillText('PoW', rx, ry + 0.5);
+          ctx.restore();
+        }
+      }
+
+      // --- ASYNC SEND -> RECEIVE ARCS WITH TRAVELING PACKET DOTS ---
+      for (const arc of arcs) {
+        const fromLane = visibleLanes.find((l) => l.id === arc.fromLaneId);
+        const toLane = visibleLanes.find((l) => l.id === arc.toLaneId);
+        if (!fromLane || !toLane) continue;
+
+        const sendPos = accountPos.get(arc.sendBlockId);
+        const recvPos = arc.receiveBlockId ? accountPos.get(arc.receiveBlockId) : null;
+        const sx = sendPos ? sendPos.x : arc.sendWorldX - (fromLane.scrollPos - laneAnchorX);
+        const sy = fromLane.y;
+        const ey = toLane.y;
+
+        let ex;
+        if (recvPos) {
+          ex = recvPos.x;
+        } else if (arc.delivered && arc.receiveBlockId) {
+          const rb = findBlock(arc.receiveBlockId);
+          if (!rb) continue;
+          ex = rb.worldX - (toLane.scrollPos - laneAnchorX);
+        } else {
+          ex = Math.min(width - rightMargin - 16, sx + 34);
+        }
+
+        if (Math.max(sx, ex) < contentLeft - 24 || Math.min(sx, ex) > width + 24) continue;
+
+        const elapsed = Math.max(0, simTime - arc.bornAt);
+        const travel = Math.min(1, elapsed / Math.max(0.05, arc.duration));
+        const isArcHi =
+          hasSel &&
+          (related.accountIds.has(arc.sendBlockId) ||
+            (arc.receiveBlockId ? related.accountIds.has(arc.receiveBlockId) : false));
+
+        let restAlpha = hasSel ? (isArcHi ? 0.9 : 0.14) : 0.36;
+        const birthBoost = elapsed <= arc.duration ? 1 : Math.max(0, 1 - (elapsed - arc.duration) / 1.4);
+        const arcAlpha = restAlpha + (0.9 - restAlpha) * birthBoost;
+
+        const cx = Math.max(sx, ex) + 22;
+        const cy = (sy + ey) / 2;
+
+        ctx.save();
+        ctx.globalAlpha = arcAlpha;
+        ctx.strokeStyle = arc.kind === 'contract' ? p.contract : p.receive;
+        ctx.lineWidth = isArcHi ? 2 : birthBoost > 0.1 ? 1.6 : 1.25;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.quadraticCurveTo(cx, cy, ex, ey);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (!reducedMotion && !arc.delivered && travel < 1) {
+          const t = travel * travel * (3 - 2 * travel);
+          const px = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * cx + t * t * ex;
+          const py = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * cy + t * t * ey;
+          const dotColor = arc.kind === 'contract' ? p.contract : p.sendBright;
+          ctx.beginPath();
+          ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = arc.kind === 'contract' ? p.contractGlow : p.sendGlow;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(px, py, 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // --- ZONE 2: MOMENTUM CHAIN + PINNED NEXT MOM GHOST SLOT ---
+      ctx.strokeStyle = p.divider;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(contentLeft, momentumY);
+      ctx.lineTo(ghostLeft, momentumY);
+      ctx.stroke();
+
+      if (momentums.length > 1) {
+        ctx.strokeStyle = p.railLine;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let i = 1; i < momentums.length; i++) {
+          const x1 = momentums[i - 1].worldX - camM;
+          const x2 = momentums[i].worldX - camM;
+          if (x2 < contentLeft - 80 || x1 > ghostLeft + 20) continue;
+          ctx.moveTo(x1 + momW / 2, momentumY);
+          ctx.lineTo(x2 - momW / 2, momentumY);
+        }
+        ctx.stroke();
+      }
+
+      for (const m of momentums) {
+        const mx = m.worldX - camM;
+        if (mx < contentLeft - momW || mx > ghostLeft + momW / 2) continue;
+        momentumPos.set(m.id, { x: mx, y: momentumY });
+
+        const age = Math.max(0, simTime - m.bornAt);
+        const flash = reducedMotion ? 0 : Math.max(0, 1 - age / 1.15);
+        const isSelected = selection?.kind === 'momentum' && selection.id === m.id;
+        const isHovered = hovered?.kind === 'momentum' && hovered.id === m.id;
+        const isRelated = related.momentumIds.has(m.id);
+
+        const x = mx - momW / 2;
+        const y = momentumY - momH / 2;
+
+        ctx.save();
+        if (hasSel && !isRelated) ctx.globalAlpha = 0.38;
+
+        if (flash > 0.1) {
+          const expand = (1 - flash) * 14;
+          drawRoundedRect(x - expand / 2, y - expand / 2, momW + expand, momH + expand, 9);
+          ctx.strokeStyle = `rgba(0, 213, 87, ${(flash * 0.55).toFixed(2)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        drawRoundedRect(x, y, momW, momH, 7);
+        ctx.fillStyle = p.momentumFill;
+        ctx.fill();
+        if (flash > 0.05) {
+          const grad = ctx.createLinearGradient(0, y, 0, y + momH);
+          grad.addColorStop(0, p.sealTop);
+          grad.addColorStop(1, p.sealBottom);
+          ctx.save();
+          ctx.globalAlpha = flash * 0.88;
+          drawRoundedRect(x, y, momW, momH, 7);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.strokeStyle =
+          isSelected || isRelated || isHovered || flash > 0.05 ? p.send : p.momentumBorder;
+        ctx.lineWidth = isSelected ? 2 : isRelated || isHovered ? 1.5 : 1;
+        ctx.stroke();
+
+        const highContrastFlash = flash > 0.48;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        ctx.font = compact ? '600 10.5px "JetBrains Mono", monospace' : '600 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = highContrastFlash ? p.sealInk : p.momentumText;
+        ctx.fillText(`#${m.height.toLocaleString('en-US')}`, mx, y + (compact ? 12 : 13.5));
+
+        ctx.font = compact ? '500 9.5px "Space Grotesk", sans-serif' : '500 10px "Space Grotesk", sans-serif';
+        ctx.fillStyle = highContrastFlash ? p.sealInk : p.momentumSub;
+        ctx.fillText(m.producerName, mx, y + (compact ? 25 : 28));
+
+        ctx.font = compact ? '600 9px "JetBrains Mono", monospace' : '600 9.5px "JetBrains Mono", monospace';
+        const isHb = m.anchoredCount === 0;
+        ctx.fillStyle = highContrastFlash ? p.sealInk : (isHb ? p.momentumSub : p.send);
+        const statusText = m.isRealMainnet
+          ? (isHb ? 'Heartbeat · RPC' : `${m.anchoredCount} blk · RPC`)
+          : (isHb ? 'Heartbeat · Sim' : `${m.anchoredCount} blk · Sim`);
+        ctx.fillText(statusText, mx, y + momH - (compact ? 9 : 10));
+
+        ctx.restore();
+
+        hitBoxes.push({ kind: 'momentum', id: m.id, x: x - 3, y: y - 3, w: momW + 6, h: momH + 6 });
+      }
+
+      // Pinned NEXT MOM / LIVE ~10S ghost box
+      const ghostX = ghostLeft;
+      const ghostY = momentumY - ghostH / 2;
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = p.ghostBorder;
+      ctx.lineWidth = 1.25;
+      drawRoundedRect(ghostX, ghostY, ghostW, ghostH, 7);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      drawRoundedRect(ghostX + 5, ghostY + ghostH - 6.5, (ghostW - 10) * progress, 2.5, 1.5);
+      ctx.fillStyle = p.sendBright;
+      ctx.fill();
+
+      ctx.font = '600 9.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = p.zoneLabel;
+      ctx.textAlign = 'center';
+      ctx.fillText(mode === 'live' ? 'LIVE ~10S' : 'NEXT MOM', gxScreen, ghostY + 11);
+
+      const dotCount = Math.min(18, pendingSlotBlockIds.length);
+      if (dotCount > 0) {
+        for (let i = 0; i < dotCount; i++) {
+          const col = i % 6;
+          const row = Math.floor(i / 6);
+          ctx.beginPath();
+          ctx.arc(gxScreen - 22 + col * 8.8, ghostY + 21 + row * 7, 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = p.sendBright;
+          ctx.fill();
+        }
+      } else {
+        const cy = ghostY + ghostH / 2 + 3.5;
+        ctx.beginPath();
+        ctx.arc(gxScreen, cy, 8.5, 0, Math.PI * 2);
+        ctx.strokeStyle = p.divider;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(gxScreen, cy, 8.5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
+        ctx.strokeStyle = p.sendBright;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // --- ANCHORING SPARKS FLYING INTO NEXT MOM ---
+      if (!reducedMotion) {
+        for (const sp of sparks) {
+          const lane = visibleLanes.find((l) => l.id === sp.laneId);
+          if (!lane) continue;
+          const sx = sp.sourceWorldX - (lane.scrollPos - laneAnchorX);
+          const sy = lane.y;
+          const ex = gxScreen - 22 + (sp.targetSlot % 6) * 8.8;
+          const ey = ghostY + 21 + Math.floor(sp.targetSlot / 6) * 7;
+
+          const prog = Math.min(1, Math.max(0, (simTime - sp.bornAt) / sp.duration));
+          const e = prog * prog * (3 - 2 * prog);
+          const mx = (sx + ex) / 2 + 24;
+          const my = (sy + ey) / 2;
+          const px = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * mx + e * e * ex;
+          const py = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * my + e * e * ey;
+
+          const colHex = colorForKind(sp.kind, p);
+          ctx.save();
+          ctx.strokeStyle = colHex;
+          ctx.globalAlpha = 0.24 * (1 - prog * 0.5);
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.quadraticCurveTo(mx, my, px, py);
+          ctx.stroke();
+
+          ctx.globalAlpha = 0.3;
+          ctx.beginPath();
+          ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fillStyle = colHex;
+          ctx.fill();
+
+          ctx.globalAlpha = 0.95;
+          ctx.beginPath();
+          ctx.arc(px, py, 3, 0, Math.PI * 2);
+          ctx.fillStyle = colHex;
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // --- CRYPTOGRAPHIC SELECTION BEAMS ---
+      if (selection) {
+        ctx.save();
+        if (selection.kind === 'momentum') {
+          const mp = momentumPos.get(selection.id);
+          if (mp) {
+            for (const aid of related.accountIds) {
+              const ap = accountPos.get(aid);
+              if (!ap) continue;
+              ctx.strokeStyle = colorForKind(ap.block.kind, p);
+              ctx.lineWidth = 1.6;
+              ctx.setLineDash([4, 3]);
+              ctx.beginPath();
+              ctx.moveTo(ap.x, ap.y + blockH / 2);
+              ctx.bezierCurveTo(ap.x, bridgeY, mp.x, bridgeY, mp.x, mp.y - momH / 2);
+              ctx.stroke();
+            }
+          }
+        } else {
+          const ap = accountPos.get(selection.id);
+          if (ap) {
+            if (ap.block.pairedBlockId && accountPos.has(ap.block.pairedBlockId)) {
+              const pp = accountPos.get(ap.block.pairedBlockId);
+              ctx.strokeStyle = p.receive;
+              ctx.lineWidth = 2;
+              ctx.setLineDash([4, 3]);
+              ctx.beginPath();
+              ctx.moveTo(ap.x, ap.y);
+              ctx.quadraticCurveTo((ap.x + pp.x) / 2 + 22, (ap.y + pp.y) / 2, pp.x, pp.y);
+              ctx.stroke();
+            }
+            if (ap.block.momentumId && momentumPos.has(ap.block.momentumId)) {
+              const mp = momentumPos.get(ap.block.momentumId);
+              ctx.strokeStyle = p.send;
+              ctx.lineWidth = 1.8;
+              ctx.setLineDash([]);
+              ctx.beginPath();
+              ctx.moveTo(ap.x, ap.y + blockH / 2);
+              ctx.bezierCurveTo(ap.x, bridgeY, mp.x, bridgeY, mp.x, mp.y - momH / 2);
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      ctx.restore(); // end scrollable clip
+
+      // 5. Soft left fade gradient behind pinned plates
+      const fadeGrad = ctx.createLinearGradient(contentLeft - 6, 0, contentLeft + 24, 0);
+      fadeGrad.addColorStop(0, p.bg);
+      fadeGrad.addColorStop(1, p.bgTransparent);
+      ctx.fillStyle = fadeGrad;
+      ctx.fillRect(contentLeft - 6, upperTop - 2, 32, Math.max(0, bridgeY - upperTop));
+      ctx.fillRect(contentLeft - 6, bridgeY + 24, 32, Math.max(0, height - (bridgeY + 24)));
+
+      // 6. Pinned Left Lane Plates (matching original design)
+      for (const lane of visibleLanes) {
+        const isAliceLab = lane.id === 'alice' && mode === 'lab';
+        const px = 10;
+        const ph = isAliceLab ? 44 : 26;
+        const py = lane.y - ph / 2;
+
+        drawRoundedRect(px, py, plateW, ph, 6.5);
+        ctx.fillStyle = p.plateBg;
+        ctx.fill();
+        ctx.strokeStyle = isAliceLab ? p.ghostBorder : p.plateBorder;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        if (isAliceLab) {
+          const row1Y = py + 12.5;
+          ctx.beginPath();
+          ctx.arc(px + 9, row1Y, 3, 0, Math.PI * 2);
+          ctx.fillStyle = p.sendBright;
+          ctx.fill();
+
+          ctx.font = compact ? '600 10.5px "JetBrains Mono", monospace' : '600 11px "JetBrains Mono", monospace';
+          ctx.fillStyle = p.plateText;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Alice', px + 17, row1Y + 0.5);
+
+          const youW = 28;
+          const youH = 13.5;
+          const youX = px + plateW - youW - 6;
+          drawRoundedRect(youX, row1Y - youH / 2, youW, youH, 4);
+          ctx.fillStyle = p.youBg;
+          ctx.fill();
+          ctx.font = '700 8.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = p.youText;
+          ctx.textAlign = 'center';
+          ctx.fillText('YOU', youX + youW / 2, row1Y + 0.5);
+
+          const innerX = px + 8;
+          const innerW = plateW - 16;
+          const ratio = lane.plasmaMax > 0 ? Math.min(1, Math.max(0, lane.plasmaCurrent / lane.plasmaMax)) : 0;
+
+          if (lane.powActive) {
+            ctx.font = '600 9.5px "JetBrains Mono", monospace';
+            ctx.fillStyle = p.pink;
+            ctx.textAlign = 'left';
+            ctx.fillText('PoW hashing…', innerX, py + 26.5);
+            drawRoundedRect(innerX, py + 34.5, innerW, 4.5, 2.25);
+            ctx.fillStyle = p.plasmaMeterBg;
+            ctx.fill();
+            drawRoundedRect(innerX, py + 34.5, Math.max(4, innerW * lane.powProgress), 4.5, 2.25);
+            ctx.fillStyle = p.pink;
+            ctx.fill();
+          } else {
+            const curK = Math.round(lane.plasmaCurrent / 1000);
+            const pct = Math.round(ratio * 100);
+            ctx.font = '600 9.5px "JetBrains Mono", monospace';
+            ctx.fillStyle = p.plasmaText;
+            ctx.textAlign = 'left';
+            ctx.fillText(`Plasma ${curK}k`, innerX, py + 26.5);
+            if (!compact) {
+              ctx.fillStyle = p.plateSub;
+              ctx.textAlign = 'right';
+              ctx.fillText(`${pct}%`, innerX + innerW, py + 26.5);
+            }
+            drawRoundedRect(innerX, py + 34.5, innerW, 4.5, 2.25);
+            ctx.fillStyle = p.plasmaMeterBg;
+            ctx.fill();
+            if (ratio > 0.01) {
+              drawRoundedRect(innerX, py + 34.5, Math.max(4, innerW * ratio), 4.5, 2.25);
+              ctx.fillStyle = p.plasmaMeter;
+              ctx.fill();
+            }
+          }
+        } else {
+          ctx.beginPath();
+          ctx.arc(px + 9, py + ph / 2, 3, 0, Math.PI * 2);
+          ctx.fillStyle = lane.role === 'contract' ? p.contract : p.send;
+          ctx.fill();
+
+          ctx.font = '600 10.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = p.plateText;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(compact ? lane.shortLabel : lane.label, px + 17, py + ph / 2 + 0.5);
+        }
+      }
+
+      // Pinned bottom plate for MOMENTUM CHAIN
+      const mpH = 28;
+      drawRoundedRect(10, momentumY - mpH / 2, plateW, mpH, 6.5);
+      ctx.fillStyle = p.plateBg;
+      ctx.fill();
+      ctx.strokeStyle = p.ghostBorder;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(19, momentumY, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = p.sendBright;
+      ctx.fill();
+
+      ctx.font = compact ? '700 10px "JetBrains Mono", monospace' : '700 10.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = p.plateText;
+      ctx.textAlign = 'left';
+      ctx.fillText(compact ? 'MOMENTUM' : 'MOMENTUM CHAIN', 27, momentumY + 0.5);
+    }
+
+    // Pointer hover & click-to-inspect
+    function hitTest(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      for (let i = hitBoxes.length - 1; i >= 0; i--) {
+        const hb = hitBoxes[i];
+        if (x >= hb.x && x <= hb.x + hb.w && y >= hb.y && y <= hb.y + hb.h) {
+          return { kind: hb.kind, id: hb.id };
+        }
+      }
+      return null;
+    }
+
+    canvas.addEventListener('pointermove', (e) => {
+      hovered = hitTest(e.clientX, e.clientY);
+      canvas.style.cursor = hovered ? 'pointer' : 'default';
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      hovered = null;
+      canvas.style.cursor = 'default';
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const hit = hitTest(e.clientX, e.clientY);
+      if (!hit || (selection && selection.id === hit.id)) {
+        selection = null;
+        narration.textContent = 'Click any block or Momentum to inspect cryptographic links—or fire a feeless transaction above.';
+        return;
+      }
+      selection = hit;
+      if (hit.kind === 'momentum') {
+        const m = findMomentum(hit.id);
+        if (m) {
+          narration.textContent = `Momentum #${m.height.toLocaleString('en-US')} (${m.producerName}) — sealed ${m.anchoredCount} account block${m.anchoredCount === 1 ? '' : 's'} with $0.00 gas.`;
+        }
+      } else {
+        const b = findBlock(hit.id);
+        if (b) {
+          const typeWord = b.kind === 'send' ? 'Send' : b.kind === 'receive' ? 'Receive' : 'Plasma Contract';
+          const sealInfo = b.momentumHeight ? `anchored into Momentum #${b.momentumHeight.toLocaleString('en-US')}` : 'queued for next Momentum seal';
+          narration.textContent = `${typeWord} block (${b.amountLabel} · ${b.fromName} → ${b.toName}) — $0.00 fee, ${sealInfo}.`;
+        }
+      }
+    });
+
+    btnSend.addEventListener('click', () => {
+      if (mode !== 'lab') switchMode('lab');
+      triggerSend('alice', Math.random() > 0.4 ? 'bob' : 'charlie');
+    });
+    btnBurst.addEventListener('click', () => {
+      if (mode !== 'lab') switchMode('lab');
+      triggerBurst();
+    });
+    btnPlasma.addEventListener('click', () => {
+      if (mode !== 'lab') switchMode('lab');
+      triggerFusePlasma();
+    });
+    btnPause.addEventListener('click', () => {
+      paused = !paused;
+      btnPause.textContent = paused ? 'Resume' : 'Pause';
+    });
+    btnSim.addEventListener('click', () => switchMode('lab'));
+    btnLive.addEventListener('click', () => switchMode('live'));
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = Math.max(320, Math.round(rect.width));
+      height = Math.max(340, Math.round(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dotGridCache = null;
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('znn-theme-change', () => { dotGridCache = null; });
+
+    resize();
+    initLabState();
+
+    let lastTs = performance.now();
+    function tick(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      step(dt);
+      render();
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

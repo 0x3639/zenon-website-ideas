@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zenon — One Sat. Zero Gas.</title>
+  <meta name="description" content="Bitcoin for everyday life. Try a feeless transfer and explore why, how, and what Zenon builds." />
+  <!-- Open Graph / Social Card -->
+  <link rel="canonical" href="https://0x3639.com/zenon-website-ideas/option-3/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zenon Website Concepts" />
+  <meta property="og:title" content="Zenon — One Sat. Zero Gas." />
+  <meta property="og:description" content="Bitcoin for everyday life. Try a feeless transfer and explore why, how, and what Zenon builds." />
+  <meta property="og:url" content="https://0x3639.com/zenon-website-ideas/option-3/" />
+  <meta property="og:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zenon — One Sat. Zero Gas." />
+  <meta name="twitter:description" content="Bitcoin for everyday life. Try a feeless transfer and explore why, how, and what Zenon builds." />
+  <meta name="twitter:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" />
+  <style>
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('../assets/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('../assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0b0d0c;
+      --chassis: #131615;
+      --plate: #191d1b;
+      --recess: #0e1110;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-hi: rgba(255, 255, 255, 0.16);
+      --fg: #f0f3f1;
+      --muted: #98a09b;
+      --dim: #666e6a;
+      --znn: #00d557;
+      --znn-ink: #34eb7e;
+      --btc: #f7931a;
+      --btc-ink: #ffad47;
+      --qsr: #5aa1ff;
+      --sans: 'Space Grotesk', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(0, 213, 87, 0.07), transparent 60%),
+        radial-gradient(ellipse 50% 35% at 20% 25%, rgba(247, 147, 26, 0.05), transparent 55%),
+        var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 clamp(18px, 4vw, 36px);
+    }
+
+    /* Minimal Instrument Header */
+    header {
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .brand svg { width: 16px; height: 26px; }
+    .led-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chassis);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .led {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--znn);
+      box-shadow: 0 0 10px rgba(0, 213, 87, 0.75);
+    }
+
+    /* Hero Title */
+    .hero-head {
+      padding: clamp(24px, 5vh, 48px) 0 28px;
+      text-align: center;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--btc-ink);
+      margin: 0 0 14px;
+    }
+    h1 {
+      margin: 0 auto;
+      font-size: clamp(2.5rem, 6vw, 4.6rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      max-width: 14ch;
+    }
+    .sub {
+      margin: 16px auto 0;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--muted);
+      max-width: 40ch;
+      line-height: 1.45;
+    }
+
+    /* Tactile Hardware Transfer Deck */
+    .deck {
+      margin-top: 10px;
+      border-radius: 20px;
+      background: var(--chassis);
+      border: 1px solid var(--line-hi);
+      box-shadow:
+        0 28px 64px -20px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    .deck-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .deck-status {
+      color: var(--znn-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Fiber-optic beam viewport */
+    .beam-box {
+      position: relative;
+      height: 152px;
+      background: var(--recess);
+      border-bottom: 1px solid var(--line);
+    }
+    #beam-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .beam-node {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      pointer-events: none;
+    }
+    .beam-node.left { left: 22px; text-align: left; }
+    .beam-node.right { right: 22px; text-align: right; }
+    .node-k {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .node-v {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .node-sub {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* Controls & Readout Bar */
+    .deck-controls {
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .amt-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--recess);
+      border: 1px solid var(--line);
+    }
+    .amt-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .amt-btn:hover { color: var(--fg); }
+    .amt-btn[aria-pressed="true"] {
+      background: var(--plate);
+      color: var(--fg);
+      box-shadow: inset 0 0 0 1px var(--line-hi);
+    }
+
+    .send-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background: linear-gradient(100deg, #6ef25f 0%, #00d557 60%, #1fd49e 100%);
+      color: #04140a;
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 10px 28px -8px rgba(0, 213, 87, 0.55);
+      transition: transform 140ms ease, filter 160ms ease;
+    }
+    .send-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .send-btn:active { transform: translateY(1px) scale(0.99); }
+
+    .readouts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      background: rgba(14, 17, 16, 0.6);
+    }
+    @media (max-width: 560px) {
+      .readouts { grid-template-columns: 1fr; }
+    }
+    .readout {
+      padding: 14px 20px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .readout:last-child { border-right: 0; }
+    @media (max-width: 560px) {
+      .readout { border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; justify-content: space-between; align-items: baseline; }
+      .readout:last-child { border-bottom: 0; }
+    }
+    .r-k {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .r-v {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .r-v.znn { color: var(--znn-ink); }
+    .r-v.btc { color: var(--btc-ink); }
+
+    /* WHY · HOW · WHAT Dial Console (One concise layer at a time!) */
+    .dial-panel {
+      margin-top: 22px;
+      border-radius: 18px;
+      background: var(--chassis);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .dial-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: var(--recess);
+    }
+    .dial-tab {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      border-right: 1px solid var(--line);
+      position: relative;
+      transition: color 180ms ease, background 180ms ease;
+    }
+    .dial-tab:last-child { border-right: 0; }
+    .dial-tab:hover { color: var(--fg); }
+    .dial-tab[aria-selected="true"] {
+      color: var(--fg);
+      background: var(--chassis);
+    }
+    .dial-tab[aria-selected="true"]::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 2px;
+      background: var(--znn);
+    }
+    .dial-body {
+      padding: clamp(24px, 4vw, 38px);
+      min-height: 152px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .dial-body h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .dial-body p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    /* Three Hardware Key Doorways */
+    .keys {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .keys { grid-template-columns: 1fr; }
+    }
+    .key-card {
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--chassis);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+    .key-card:hover {
+      border-color: rgba(0, 213, 87, 0.45);
+      background: var(--plate);
+      transform: translateY(-2px);
+    }
+    .key-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+    }
+    .key-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .key-card p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    footer {
+      padding: 36px 0 88px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--dim);
+    }
+    footer a:hover { color: var(--fg); }
+    .f-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 48 77" fill="none" aria-hidden="true">
+          <path d="M47.9838 0H0V9.4339H30.8722L0 28.627V39.2971V77H8.3697V52.8623L39.4685 77H48V29.9282H15.7518L47.9838 9.3038V0ZM39.4685 39.2971L39.4847 64.4595L8.3697 39.3296V39.2971H39.4685Z" fill="#00D557"/>
+        </svg>
+        <span>Zenon</span>
+      </a>
+      <div class="led-pill">
+        <span class="led" aria-hidden="true"></span>
+        <span>Mainnet <span data-frontier-height>Live</span> · BTC Genesis #710,968</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero-head">
+        <p class="kicker">Medium of Exchange for Bitcoin</p>
+        <h1>Bitcoin for everyday life.</h1>
+        <p class="sub">Hard money deserves feeless rails. Try sending a transfer below.</p>
+      </div>
+
+      <!-- TACTILE TRANSFER INSTRUMENT -->
+      <section class="deck" aria-label="Interactive feeless transfer demonstration">
+        <div class="deck-top">
+          <span>NoM · Feeless Transfer Instrument</span>
+          <span class="deck-status" id="deck-status">● Ready · Plasma Charged</span>
+        </div>
+
+        <div class="beam-box">
+          <canvas id="beam-canvas" aria-hidden="true"></canvas>
+          <div class="beam-node left">
+            <span class="node-k">Sender</span>
+            <span class="node-v">You</span>
+            <span class="node-sub">Own chain</span>
+          </div>
+          <div class="beam-node right">
+            <span class="node-k">Recipient</span>
+            <span class="node-v">Merchant</span>
+            <span class="node-sub">Offline OK</span>
+          </div>
+        </div>
+
+        <div class="deck-controls">
+          <div class="amt-group" role="group" aria-label="Transfer amount">
+            <button type="button" class="amt-btn" data-amt="1 sat" aria-pressed="false">1 sat</button>
+            <button type="button" class="amt-btn" data-amt="1,000 sats" aria-pressed="true">1,000 sats</button>
+            <button type="button" class="amt-btn" data-amt="25,000 sats" aria-pressed="false">25,000 sats</button>
+          </div>
+
+          <button type="button" id="send-btn" class="send-btn">
+            <span id="send-label">Send 1,000 sats · $0.00 fee</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="readouts">
+          <div class="readout">
+            <span class="r-k">Transfers Sent</span>
+            <span class="r-v" id="tx-count">0</span>
+          </div>
+          <div class="readout">
+            <span class="r-k">Total Fees Burned</span>
+            <span class="r-v znn">$0.00</span>
+          </div>
+          <div class="readout">
+            <span class="r-k">Anti-Spam Engine</span>
+            <span class="r-v btc" id="plasma-readout">Refundable Plasma</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY · HOW · WHAT DIAL (ONE FOCUSED LAYER AT A TIME) -->
+      <section class="dial-panel" aria-label="Why, How, and What">
+        <div class="dial-tabs" role="tablist">
+          <button type="button" role="tab" class="dial-tab" data-tab="why" aria-selected="true">01 · Why</button>
+          <button type="button" role="tab" class="dial-tab" data-tab="how" aria-selected="false">02 · How</button>
+          <button type="button" role="tab" class="dial-tab" data-tab="what" aria-selected="false">03 · What</button>
+        </div>
+        <div class="dial-body" id="dial-body" role="tabpanel" aria-live="polite">
+          <h2>A currency too expensive to spend stops being money.</h2>
+          <p>Bitcoin nailed scarcity and neutrality. Making it usable for $2 coffees, global remittances, and single-sat micro-payments requires a feeless settlement rail that never asks you to give up self-custody.</p>
+        </div>
+      </section>
+
+      <!-- THREE HARDWARE KEY DOORS -->
+      <nav class="keys" aria-label="Explore Zenon">
+        <a href="https://0x3639.com/zenon.network/syrius/" target="_blank" rel="noopener noreferrer" class="key-card">
+          <div class="key-top"><span>KEY 01</span><span>↗</span></div>
+          <div>
+            <h3>Download Syrius</h3>
+            <p>Self-custodial desktop wallet for macOS, Windows, and Linux.</p>
+          </div>
+        </a>
+        <a href="https://btc-moonshot.github.io/bigidea/" target="_blank" rel="noopener noreferrer" class="key-card">
+          <div class="key-top"><span>KEY 02</span><span>↗</span></div>
+          <div>
+            <h3>Read the Bitcoin Vision</h3>
+            <p>Explore the feeless settlement thesis and open zBTC v1 RFC.</p>
+          </div>
+        </a>
+        <a href="https://0x3639.com/zenon.network/" target="_blank" rel="noopener noreferrer" class="key-card">
+          <div class="key-top"><span>KEY 03</span><span>↗</span></div>
+          <div>
+            <h3>Docs, Visualizer &amp; SDKs</h3>
+            <p>Inspect the Dual-Ledger Lab, Zeno L2 devnet, and open repos.</p>
+          </div>
+        </a>
+      </nav>
+    </main>
+
+    <footer>
+      <span>Zenon · Fair Launch · No VC · No Pre-mine</span>
+      <div class="f-links">
+        <a href="https://github.com/zenon-network" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://forum.zenon.org/" target="_blank" rel="noopener noreferrer">Forum</a>
+        <a href="https://0x3639.com/zenon.network/ecosystem/#domains" target="_blank" rel="noopener noreferrer">Domains</a>
+        <a href="https://github.com/zenon-network/go-zenon/security/policy" target="_blank" rel="noopener noreferrer">Security</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { hydrateFrontierElements, initConceptBadge } from '../assets/shared.js';
+
+    hydrateFrontierElements();
+    initConceptBadge(3);
+
+    // WHY · HOW · WHAT Dial
+    const COPY = {
+      why: {
+        h: 'A currency too expensive to spend stops being money.',
+        p: 'Bitcoin nailed scarcity and neutrality. Making it usable for $2 coffees, global remittances, and single-sat micro-payments requires a feeless settlement rail that never asks you to give up self-custody.',
+      },
+      how: {
+        h: 'Own your chain. Never pay gas.',
+        p: 'Every Zenon address writes asynchronously to its own account chain—so recipients can be offline with zero channels to manage. Refundable QSR Plasma replaces fee auctions, and Pillars order Momentums every ~10 seconds.',
+      },
+      what: {
+        h: 'Live mainnet today. Bitcoin rails in the open.',
+        p: 'Run Syrius Desktop or swap BTC↔ZNN peer-to-peer on Ferry today. Track the open zBTC v1 SPV RFC and Zeno L2 WASM devnet (targeting direct-to-ZK proofs for mainnet) with zero corporate gatekeepers.',
+      },
+    };
+
+    const dialBody = document.getElementById('dial-body');
+    document.querySelectorAll('.dial-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.tab;
+        const item = COPY[key];
+        if (!item) return;
+        document.querySelectorAll('.dial-tab').forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        dialBody.innerHTML = `<h2>${item.h}</h2><p>${item.p}</p>`;
+      });
+    });
+
+    // Tactile Fiber-Optic Beam Canvas
+    const canvas = document.getElementById('beam-canvas');
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let W = 0, H = 0, DPR = 1;
+    let selectedAmt = '1,000 sats';
+    let sent = 0;
+    const packets = [];
+    const ripples = [];
+
+    const sendLabel = document.getElementById('send-label');
+    const txCount = document.getElementById('tx-count');
+    const statusEl = document.getElementById('deck-status');
+    const plasmaEl = document.getElementById('plasma-readout');
+
+    document.querySelectorAll('.amt-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        selectedAmt = b.dataset.amt;
+        document.querySelectorAll('.amt-btn').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        sendLabel.textContent = `Send ${selectedAmt} · $0.00 fee`;
+      });
+    });
+
+    document.getElementById('send-btn').addEventListener('click', () => {
+      sent += 1;
+      txCount.textContent = String(sent);
+      statusEl.textContent = `● Dispatched ${selectedAmt} · $0.00 fee`;
+      plasmaEl.textContent = 'Regenerating (0 burned)';
+      packets.push({ p: 0, amt: selectedAmt });
+      setTimeout(() => {
+        if (packets.length === 0) {
+          statusEl.textContent = '● Settled · Plasma Recharged';
+          plasmaEl.textContent = 'Refundable Plasma';
+        }
+      }, 1400);
+    });
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width;
+      H = rect.height;
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    let t = 0;
+    function render() {
+      t += 0.02;
+      ctx.fillStyle = '#0e1110';
+      ctx.fillRect(0, 0, W, H);
+
+      const x0 = Math.max(108, W * 0.16);
+      const x1 = Math.min(W - 108, W * 0.84);
+      const cy = H * 0.5;
+
+      // Subtle machined dot grid
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      for (let gx = x0; gx <= x1; gx += 22) {
+        for (let gy = 26; gy <= H - 26; gy += 22) {
+          ctx.fillRect(gx, gy, 1.5, 1.5);
+        }
+      }
+
+      // Central fiber rail
+      const railGrad = ctx.createLinearGradient(x0, cy, x1, cy);
+      railGrad.addColorStop(0, 'rgba(247, 147, 26, 0.45)');
+      railGrad.addColorStop(0.5, 'rgba(0, 213, 87, 0.35)');
+      railGrad.addColorStop(1, 'rgba(0, 213, 87, 0.7)');
+      ctx.strokeStyle = railGrad;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x0, cy);
+      ctx.lineTo(x1, cy);
+      ctx.stroke();
+
+      // Ambient idle heartbeat wave
+      if (!reduced) {
+        const idleX = x0 + ((t * 0.25) % 1) * (x1 - x0);
+        const ig = ctx.createRadialGradient(idleX, cy, 1, idleX, cy, 26);
+        ig.addColorStop(0, 'rgba(0, 213, 87, 0.35)');
+        ig.addColorStop(1, 'rgba(0, 213, 87, 0)');
+        ctx.fillStyle = ig;
+        ctx.beginPath();
+        ctx.arc(idleX, cy, 26, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Endpoint terminals
+      ctx.fillStyle = '#f7931a';
+      ctx.beginPath();
+      ctx.arc(x0, cy, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#00d557';
+      ctx.beginPath();
+      ctx.arc(x1, cy, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sent packets
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const pk = packets[i];
+        pk.p += reduced ? 0.12 : 0.028;
+        if (pk.p >= 1) {
+          ripples.push({ r: 6, a: 0.9 });
+          packets.splice(i, 1);
+          statusEl.textContent = `● Settled ${pk.amt} · $0.00 fee`;
+          continue;
+        }
+        const px = x0 + pk.p * (x1 - x0);
+        const tx = Math.max(x0, px - 72);
+        const pg = ctx.createLinearGradient(tx, cy, px, cy);
+        pg.addColorStop(0, 'rgba(0, 213, 87, 0)');
+        pg.addColorStop(0.5, pk.p < 0.35 ? '#f7931a' : '#00d557');
+        pg.addColorStop(1, '#ffffff');
+        ctx.strokeStyle = pg;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(tx, cy);
+        ctx.lineTo(px, cy);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(px, cy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#34eb7e';
+        ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${pk.amt} · $0`, px, cy - 16);
+      }
+
+      // Arrival ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 1.4;
+        rp.a -= 0.032;
+        if (rp.a <= 0) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(0, 213, 87, ${rp.a.toFixed(3)})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(x1, cy, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      if (!reduced || packets.length > 0 || ripples.length > 0) {
+        requestAnimationFrame(render);
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

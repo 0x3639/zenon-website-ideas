@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zenon.network — Five Website Directions</title>
+  <meta name="description" content="Five minimal, Bitcoin-medium-of-exchange concepts for zenon.network addressing WHY → HOW → WHAT feedback." />
+  <!-- Open Graph / Social Card -->
+  <link rel="canonical" href="https://0x3639.com/zenon-website-ideas/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zenon Website Concepts" />
+  <meta property="og:title" content="Zenon.network — Five Website Directions" />
+  <meta property="og:description" content="Five minimal, Bitcoin-medium-of-exchange concepts for zenon.network addressing WHY → HOW → WHAT feedback." />
+  <meta property="og:url" content="https://0x3639.com/zenon-website-ideas/" />
+  <meta property="og:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zenon.network — Five Website Directions" />
+  <meta name="twitter:description" content="Five minimal, Bitcoin-medium-of-exchange concepts for zenon.network addressing WHY → HOW → WHAT feedback." />
+  <meta name="twitter:image" content="https://0x3639.com/zenon-website-ideas/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Zenon.network Website Concepts — Bitcoin solved saving. Zenon makes it spendable." />
+  <link rel="icon" href="./assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+  <style>
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('./assets/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('./assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #090b0a;
+      --surface: #121514;
+      --raised: #191d1b;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-hi: rgba(255, 255, 255, 0.2);
+      --fg: #f1f4f2;
+      --muted: #98a19c;
+      --dim: #66706b;
+      --znn: #00d557;
+      --znn-ink: #34eb7e;
+      --btc: #f7931a;
+      --sans: 'Space Grotesk', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    body.viewing .gallery-view { display: none; }
+    body:not(.viewing) .viewer { display: none; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 44px);
+    }
+
+    /* Gallery View */
+    .top {
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 11, 10, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .brand svg { width: 16px; height: 25px; }
+    .top-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .top-meta a:hover { color: var(--fg); text-decoration: underline; }
+
+    .intro {
+      padding: clamp(44px, 7vh, 76px) 0 36px;
+      max-width: 72ch;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--znn-ink);
+      margin: 0 0 14px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+    .intro p {
+      margin: 16px 0 0;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      padding-bottom: 64px;
+    }
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 200ms ease, transform 200ms ease;
+    }
+    .card:hover {
+      border-color: var(--line-hi);
+      transform: translateY(-2px);
+    }
+
+    /* Live scaled iframe preview thumbnail */
+    .thumb {
+      position: relative;
+      height: 272px;
+      background: #050708;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1280px;
+      height: 820px;
+      border: 0;
+      transform: scale(0.425);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    @media (max-width: 560px) {
+      .thumb { height: 220px; }
+      .thumb iframe { transform: scale(0.30); }
+    }
+    @media (min-width: 861px) {
+      .card.is-wide {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+      }
+      .card.is-wide .thumb {
+        height: 100%;
+        min-height: 292px;
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+      }
+      .card.is-wide .thumb iframe {
+        transform: scale(0.45);
+      }
+    }
+    .thumb-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 62%, rgba(9, 11, 10, 0.72) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .thumb-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(9, 11, 10, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--fg);
+    }
+    .thumb-open {
+      color: var(--znn-ink);
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .card-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .card h2 {
+      margin: 8px 0 6px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .traits {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .traits li::before {
+      content: '· ';
+      color: var(--znn-ink);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .btn-preview {
+      flex: 1;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--fg);
+      color: #090b0a;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 160ms ease;
+    }
+    .btn-preview:hover { background: var(--znn); }
+    .btn-ext {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-hi);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+    .btn-ext:hover { color: var(--fg); border-color: rgba(255, 255, 255, 0.4); }
+
+    /* Fullscreen Interactive Viewer */
+    .viewer {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: #070908;
+      z-index: 50;
+    }
+    .v-bar {
+      height: 54px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 13, 12, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .v-left, .v-center, .v-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .v-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .v-btn:hover { color: var(--fg); border-color: var(--line-hi); }
+    .v-btn.is-active {
+      background: var(--znn);
+      border-color: var(--znn);
+      color: #04140a;
+      font-weight: 700;
+    }
+    .v-stage {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      background: #040505;
+      overflow: hidden;
+    }
+    .v-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #050708;
+      transition: width 220ms ease;
+    }
+    .v-stage.is-mobile {
+      padding: 16px;
+    }
+    .v-stage.is-mobile iframe {
+      width: 390px;
+      max-width: 100%;
+      border-radius: 22px;
+      border: 1px solid var(--line-hi);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+    @media (max-width: 700px) {
+      .v-center .v-label { display: none; }
+      #v-vp-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery-view">
+    <header class="top">
+      <div class="wrap top-inner">
+        <a href="./" class="brand">
+          <svg viewBox="0 0 48 77" fill="none" aria-hidden="true">
+            <path d="M47.9838 0H0V9.4339H30.8722L0 28.627V39.2971V77H8.3697V52.8623L39.4685 77H48V29.9282H15.7518L47.9838 9.3038V0ZM39.4685 39.2971L39.4847 64.4595L8.3697 39.3296V39.2971H39.4685Z" fill="#00D557"/>
+          </svg>
+          <span>zenon.network · Homepage Concepts</span>
+        </a>
+        <div class="top-meta">
+          <a href="https://github.com/zenon-network/zenon.network/pull/33" target="_blank" rel="noopener noreferrer">PR #33 ↗</a>
+          <a href="https://0x3639.com/zenon.network/" target="_blank" rel="noopener noreferrer">Current Refresh ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro">
+        <p class="eyebrow">Five Directions · Less Text · Bitcoin as Cash</p>
+        <h1>Making Bitcoin a feeless medium of exchange.</h1>
+        <p>
+          Each concept centers on <strong>WHY → HOW → WHAT</strong>, dramatically cuts homepage text, puts Bitcoin-as-cash front and center, and replaces dense documentation blocks with focused storytelling—including Option 4 (5-page existing site refocus) and Option 5 (fusing Option 4 with Option 1’s tagline &amp; orange-to-green warp atmosphere).
+        </p>
+      </section>
+
+      <section class="cards" aria-label="Five website concepts">
+        <!-- Option 1 -->
+        <article class="card">
+          <div class="thumb" data-open="1" role="button" tabindex="0" aria-label="Preview Option 1: Sound Money, Moving">
+            <iframe src="./option-1/?embed=1" title="Option 1 preview" loading="lazy" tabindex="-1"></iframe>
+            <div class="thumb-veil">
+              <span class="thumb-tag">01 · Dark Cinematic</span>
+              <span class="thumb-open">Preview →</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-kicker">Option 01 · Spatial Momentum</span>
+              <h2>Sound Money, Moving</h2>
+              <p>Dark obsidian horizon with a lightweight relativistic light-stream canvas (a subtle nod to Zenon’s original warp vibe) and monumental restraint.</p>
+              <ul class="traits">
+                <li>Hero: “Bitcoin solved saving. Zenon makes it spendable.”</li>
+                <li>Interactive cursor/hold momentum warp (~2.5 KB)</li>
+                <li>Hairline WHY lines + clickable 3-layer stack + quiet doors</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-preview" data-open="1">Open Preview</button>
+              <a href="./option-1/" target="_blank" rel="noopener noreferrer" class="btn-ext">Tab ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Option 2 -->
+        <article class="card">
+          <div class="thumb" data-open="2" role="button" tabindex="0" aria-label="Preview Option 2: The Daylight Broadsheet">
+            <iframe src="./option-2/?embed=1" title="Option 2 preview" loading="lazy" tabindex="-1"></iframe>
+            <div class="thumb-veil">
+              <span class="thumb-tag">02 · Editorial Daylight</span>
+              <span class="thumb-open">Preview →</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-kicker">Option 02 · Swiss Monetary Journal</span>
+              <h2>The Daylight Broadsheet</h2>
+              <p>Breaks completely out of dark-mode crypto clone fatigue: warm architectural paper, serif/grotesque contrast, and a clickable Satoshi-Flow engraving plate.</p>
+              <ul class="traits">
+                <li>Hero: “What if Bitcoin worked like cash—for real?”</li>
+                <li>Clickable kinetic Bitcoin Vault → Account Lattice plate</li>
+                <li>Paper / Ink invert toggle + stark 3-column manifesto</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-preview" data-open="2">Open Preview</button>
+              <a href="./option-2/" target="_blank" rel="noopener noreferrer" class="btn-ext">Tab ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Option 3 -->
+        <article class="card">
+          <div class="thumb" data-open="3" role="button" tabindex="0" aria-label="Preview Option 3: One Sat, Zero Gas">
+            <iframe src="./option-3/?embed=1" title="Option 3 preview" loading="lazy" tabindex="-1"></iframe>
+            <div class="thumb-veil">
+              <span class="thumb-tag">03 · Tactile Instrument</span>
+              <span class="thumb-open">Preview →</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-kicker">Option 03 · Kinetic Minimalism</span>
+              <h2>One Sat, Zero Gas</h2>
+              <p>Dieter Rams / hardware-instrument clarity. Visitors feel a zero-fee satoshi transfer in one tap right in the hero, with a tabbed WHY/HOW/WHAT dial below.</p>
+              <ul class="traits">
+                <li>Hero: “Bitcoin for everyday life.” + 1-tap transfer beam</li>
+                <li>Single-screen WHY · HOW · WHAT dial (zero scroll wall)</li>
+                <li>3 machined key cards leading into Syrius, Vision &amp; Docs</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-preview" data-open="3">Open Preview</button>
+              <a href="./option-3/" target="_blank" rel="noopener noreferrer" class="btn-ext">Tab ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Option 4 -->
+        <article class="card">
+          <div class="thumb" data-open="4" role="button" tabindex="0" aria-label="Preview Option 4: Existing Site Refocus">
+            <iframe src="./option-4/?embed=1" title="Option 4 preview" loading="lazy" tabindex="-1"></iframe>
+            <div class="thumb-veil">
+              <span class="thumb-tag">04 · Existing Site Refocus · 5 Pages</span>
+              <span class="thumb-open">Preview →</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-kicker">Option 04 · Engineered Momentum (Narrative Cut)</span>
+              <h2>Bitcoin, Built to Spend</h2>
+              <p>An evolution of our existing PR #33 design system: minimal big-picture homepage selling the dream, the Dual-Ledger animation moved to its own page, and story-first subpages that never feel like docs.</p>
+              <ul class="traits">
+                <li>Hero: “Bitcoin, built to spend.” + world map (zero animation clutter)</li>
+                <li>Dedicated <code>How It Works</code> page hosting the live Dual-Ledger canvas</li>
+                <li>Full 5-page prototype: Home · Bitcoin · How It Works · Start · Ecosystem</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-preview" data-open="4">Open Preview</button>
+              <a href="./option-4/" target="_blank" rel="noopener noreferrer" class="btn-ext">Tab ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Option 5 -->
+        <article class="card is-wide">
+          <div class="thumb" data-open="5" role="button" tabindex="0" aria-label="Preview Option 5: Option 4 + Option 1 Fusion">
+            <iframe src="./option-5/?embed=1" title="Option 5 preview" loading="lazy" tabindex="-1"></iframe>
+            <div class="thumb-veil">
+              <span class="thumb-tag">05 · Option 4 + Option 1 · 5 Pages</span>
+              <span class="thumb-open">Preview →</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-kicker">Option 05 · Engineered Momentum + Warp Horizon</span>
+              <h2>Bitcoin Solved Saving. Zenon Makes It Spendable.</h2>
+              <p>Starts with Option 4’s low-text 5-page marketing architecture and overlap-free Dual-Ledger page, then fuses Option 1’s signature tagline, Bitcoin orange-to-green gradient, and interactive relativistic warp canvas.</p>
+              <ul class="traits">
+                <li>Hero: Option 1’s two-line tagline with Bitcoin orange-to-green accent</li>
+                <li>Theme-aware relativistic light-stream background + hold-to-warp boost</li>
+                <li>Full 5-page flow including the dedicated Dual-Ledger visualizer on <code>How It Works</code></li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-preview" data-open="5">Open Preview</button>
+              <a href="./option-5/" target="_blank" rel="noopener noreferrer" class="btn-ext">Tab ↗</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fullscreen Interactive Viewer -->
+  <div class="viewer" role="dialog" aria-label="Concept preview viewer">
+    <div class="v-bar">
+      <div class="v-left">
+        <button type="button" id="v-back" class="v-btn">← Gallery</button>
+      </div>
+      <div class="v-center">
+        <button type="button" class="v-btn" data-switch="1">01 <span class="v-label">· Momentum</span></button>
+        <button type="button" class="v-btn" data-switch="2">02 <span class="v-label">· Broadsheet</span></button>
+        <button type="button" class="v-btn" data-switch="3">03 <span class="v-label">· Instrument</span></button>
+        <button type="button" class="v-btn" data-switch="4">04 <span class="v-label">· Site Refocus</span></button>
+        <button type="button" class="v-btn" data-switch="5">05 <span class="v-label">· Fusion</span></button>
+      </div>
+      <div class="v-right">
+        <button type="button" id="v-vp-btn" class="v-btn">Mobile 390px</button>
+        <a id="v-ext" href="./option-1/" target="_blank" rel="noopener noreferrer" class="v-btn">Standalone ↗</a>
+      </div>
+    </div>
+    <div class="v-stage" id="v-stage">
+      <iframe id="v-frame" title="Live Zenon concept preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const body = document.body;
+    const frame = document.getElementById('v-frame');
+    const stage = document.getElementById('v-stage');
+    const extLink = document.getElementById('v-ext');
+    const vpBtn = document.getElementById('v-vp-btn');
+    const switchBtns = document.querySelectorAll('[data-switch]');
+
+    let current = null;
+    let mobile = false;
+
+    function openOption(id) {
+      current = String(id);
+      const path = `./option-${current}/`;
+      frame.src = `${path}?embed=1`;
+      extLink.href = path;
+      body.classList.add('viewing');
+      switchBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.switch === current));
+      history.replaceState(null, '', `#option-${current}`);
+    }
+
+    function closeViewer() {
+      body.classList.remove('viewing');
+      frame.src = 'about:blank';
+      current = null;
+      history.replaceState(null, '', './');
+    }
+
+    document.querySelectorAll('[data-open]').forEach((el) => {
+      el.addEventListener('click', () => openOption(el.dataset.open));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openOption(el.dataset.open);
+        }
+      });
+    });
+
+    switchBtns.forEach((b) => b.addEventListener('click', () => openOption(b.dataset.switch)));
+    document.getElementById('v-back').addEventListener('click', closeViewer);
+
+    vpBtn.addEventListener('click', () => {
+      mobile = !mobile;
+      stage.classList.toggle('is-mobile', mobile);
+      vpBtn.classList.toggle('is-active', mobile);
+      vpBtn.textContent = mobile ? 'Desktop' : 'Mobile 390px';
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!current) return;
+      if (e.key === 'Escape') closeViewer();
+      if (['1', '2', '3', '4', '5'].includes(e.key)) openOption(e.key);
+    });
+
+    // Support direct #option-1 .. #option-5 deep links
+    const hashMatch = /^#option-([12345])$/.exec(window.location.hash);
+    if (hashMatch) openOption(hashMatch[1]);
+  </script>
+</body>
+</html>
